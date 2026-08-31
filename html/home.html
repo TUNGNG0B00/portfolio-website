@@ -4,680 +4,679 @@
     <!-- Meta tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tung Ngo - Software Developer in Halifax, NS. Applied Computer Science at Dalhousie with co-op experience in C#/.NET, Azure, React and Django at Magnet Forensics, ImmediaC and the Ocean Tracking Network.">
+    <meta name="author" content="Tung Ngo">
+    <meta name="theme-color" content="#0b1026">
+
+    <!-- Link preview -->
+    <meta property="og:title" content="Tung Ngo - Software Developer">
+    <meta property="og:description" content="Applied Computer Science student at Dalhousie with three software co-ops. C#/.NET, Azure, React, Django.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tungng0b00.github.io/portfolio-website/">
+    <meta property="og:image" content="https://tungng0b00.github.io/portfolio-website/html/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tung Ngo - Software Developer, Halifax NS">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tungng0b00.github.io/portfolio-website/html/og-image.jpg">
+
     <!-- External stylesheet -->
     <link rel="stylesheet" href="style.css">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="canonical" href="https://tungng0b00.github.io/portfolio-website/">
     <!-- Title -->
-    <title>Tung Ngo - Web Developer</title>
+    <title>Tung Ngo - Software Developer</title>
+
+    <!-- Structured data, so search results show the right person -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tung Ngo",
+      "jobTitle": "Software Developer",
+      "email": "mailto:ngotung0804@gmail.com",
+      "url": "https://tungng0b00.github.io/portfolio-website/",
+      "image": "https://tungng0b00.github.io/portfolio-website/html/og-image.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Halifax",
+        "addressRegion": "NS",
+        "addressCountry": "CA"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Dalhousie University"
+      },
+      "sameAs": [
+        "https://github.com/TUNGNG0B00",
+        "https://www.linkedin.com/in/tung-ngo-72a63918a/"
+      ],
+      "knowsAbout": ["C#", ".NET", "ASP.NET", "React", "Django", "Azure", "PostgreSQL", "TypeScript", "Docker"]
+    }
+    </script>
 </head>
 
-<body id="background-everything">
-    
+<body>
+
+    <a class="skip-link" href="#about">Skip to content</a>
+
+    <!-- Reading progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         PRIMARY NAVIGATION
+         Transparent over the hero, solid once the page scrolls.
+         ============================================================ -->
+    <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav-brand" href="#top" data-nav>TUNG NGO</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="sr-only">Menu</span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about"      data-nav>About</a></li>
+            <li><a href="#experience" data-nav>Experience</a></li>
+            <li><a href="#portfolio"  data-nav>Portfolio</a></li>
+            <li><a href="#odin"       data-nav>Odin</a></li>
+            <li><a href="#contact"    data-nav>Contact</a></li>
+        </ul>
+
+        <div class="switch-container">
+            <img class="icon-day-night" src="dayicon.png" alt="">
+            <label class="switch">
+                <input type="checkbox" onchange="switchMode(this)" aria-label="Toggle day and night mode">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+
     <!-- Loading screen -->
     <div id="loadingScreen" class="loading-screen">
         <div id="greetingText" class="greeting-text">Loading...</div>
     </div>
-    
-    <!-- Background section -->
-    <div class="background-section fade-effect">
-        <!-- Day and night background images -->
-        <div id="background-day" class="background-image"></div>
-        <div id="background-night" class="background-image"></div>
 
-        <!-- Main heading section -->
-        <div class="main-heads fade-effect">
-            <!-- Subhead -->
-            <p RELF-TEXT-2="WEB DEVELOPER" class="subhead">WEB DEVELOPER</p>
-            <!-- Main heading -->
-            <h1 RELF-TEXT="TUNG NGO" class="mainhead">TUNG NGO</h1>
+    <!-- ============================================================
+         HERO - the sky behind it is drawn entirely in CSS
+         ============================================================ -->
+    <header class="hero" id="top">
+
+        <div class="sky" aria-hidden="true">
+            <div class="sky-layer sky-day"></div>
+            <div class="sky-layer sky-night"></div>
+
+            <div class="sun"></div>
+            <div class="moon"></div>
+
+            <div class="stars stars-a"></div>
+            <div class="stars stars-b"></div>
+            <div class="stars stars-c"></div>
+
+            <div class="clouds clouds-1"></div>
+            <div class="clouds clouds-2"></div>
+
+            <div class="horizon"></div>
         </div>
 
-        <!-- Scroll logo -->
-        <img class="scroll" id="scrollText" src="scroll.png" alt="scroll logo">
-    </div>
+        <div class="hero-content">
+            <p class="subhead" data-reflect-sub="SOFTWARE DEVELOPER">SOFTWARE DEVELOPER</p>
+            <h1 class="mainhead" data-reflect="TUNG NGO">TUNG NGO</h1>
+            <p class="hero-tagline">Halifax, NS &middot; C#/.NET &middot; React &middot; Django</p>
+        </div>
 
-    <!-- Navigation links -->
-    <a class="about fade-effect" id="aboutLink" href="#" onclick="scrollToSection('about'); return false;">ABOUT</a>
-    <a class="portfolio fade-effect" id="portfolioLink" href="#" onclick="scrollToSection('portfolio'); return false;">PORTFOLIO</a>
-    
-    <!-- Day/Night mode switch -->
-    <div class="switch-container">
-        <img class="icon-day-night" src="dayicon.png" alt="day icon">
-        <!-- Switch -->
-        <label class="switch">
-            <input type="checkbox" onchange="switchMode(this)">
-            <span class="slider round"></span>
-        </label>
-    </div>
-    <!-- ABOUT SECTION -->
-    <section class="aboutMe "  id="about">
+        <a class="scroll-hint" id="scrollHint" href="#about" onclick="scrollToSection('about'); return false;" aria-label="Scroll to about">
+            <span class="scroll-mouse"></span>
+        </a>
+    </header>
 
-        <div class="aboutMeText fade-effect">
-            <p class="subhead2 fade-effect">Tung Ngo</p>
-            <h1 class="aboutHead fade-effect">ABOUT ME</h1>
-            <p class="aboutPara fade-effect">
-                They say I'm not just a developer, but a code magician <br>
-                who can make bugs disappear with a flick of my keyboard.<br>
-                My coding journey started with me mistaking HTML for a <br>
-                texting language and CSS for a secret code to unlock a portal<br>
-                to Narnia. Despite my initial confusion, I've managed <br>
-                to navigate the treacherous seas of JavaScript, dodging syntax<br>
-                errors like a pro. When I'm not glued to my screen, you can find me <br> 
-                attempting to convince my cat that debugging is not a game of <br>
-                hide-and-seek or challenging the laws of gravity by attempting <br>
-                Also code bugs scare me as much as land bugs
-            
-             </p>
-             <div class="skillSec fade-effect">
-                <div class="codeLanguages fade-effect">
-                    <p>PROGRAMMING LANGUAGES</p>
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section class="section about" id="about">
 
-                    <div>
-                    <img src="icons/HTML.png" alt="HTML Logo">
-                    <img src="icons/JS.png" alt="JavaScript Logo">
-                    <img src="icons/React.png" alt="React Logo">
-                    <img src="icons/CSS.png" alt="CSS Logo">
-                    <img src="icons/Java.png" alt="Java Logo">
-                    <img src="icons/Git.png" alt="Git Logo">
-                    <img src="icons/Jira.png" alt="Jira Logo">
-                    <img src="icons/SQL.png" alt="SQL Logo">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Tung Ngo</span>
+            <h2 class="section-title">ABOUT ME</h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-copy fade-effect">
+                <p>
+                    I'm a software developer based in Halifax, currently finishing a Bachelor of
+                    Applied Computer Science at Dalhousie University. Over three co-op placements
+                    I've shipped production C#/.NET features on a digital forensics platform at
+                    Magnet Forensics, built and deployed ASP.NET applications on Azure at ImmediaC,
+                    and automated dataset pipelines in Django and PostgreSQL for the Ocean Tracking
+                    Network.
+                </p>
+                <p>
+                    I like the part of the job where a messy problem turns into something other
+                    people can actually use - clean schemas, fast queries, interfaces that don't
+                    need explaining. Outside of work I design, freelance, and once ran an
+                    e-commerce shop for a year to find out what building the whole thing feels
+                    like. Bugs still scare me. The ones in my code and the ones outside.
+                </p>
+
+                <div class="education">
+                    <span class="label">EDUCATION</span>
+                    <div class="education-card">
+                        <div class="education-row">
+                            <h3>Dalhousie University</h3>
+                            <span class="meta">Halifax, NS</span>
+                        </div>
+                        <div class="education-row">
+                            <p>Bachelor of Applied Computer Science</p>
+                            <span class="meta">Sept 2023 - Dec 2026</span>
+                        </div>
+                        <p class="gpa">GPA 3.9</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-portrait fade-effect">
+                <img src="image-of-me.webp" width="680" height="962" alt="Portrait of Tung Ngo">
+            </div>
+        </div>
+
+        <!-- Scrolling technology strip. Icons whose file is missing are
+             dropped at runtime, so new ones appear just by adding the file. -->
+        <div class="tech-strip fade-effect">
+            <span class="label label-centered">TECHNOLOGIES</span>
+
+            <div class="marquee" data-marquee>
+                <div class="marquee-track">
+                    <img src="icons/HTML.png" alt="HTML" title="HTML">
+                    <img src="icons/CSS.png" alt="CSS" title="CSS">
+                    <img src="icons/JS.png" alt="JavaScript" title="JavaScript">
+                    <img src="icons/TypeScript.svg" alt="TypeScript" title="TypeScript">
+                    <img src="icons/React.png" alt="React" title="React">
+                    <img src="icons/Vue.svg" alt="Vue / Vuetify" title="Vue / Vuetify">
+                    <img src="icons/CSharp.svg" alt="C#" title="C#">
+                    <img src="icons/DotNet.svg" alt=".NET / ASP.NET" title=".NET / ASP.NET">
+                    <img src="icons/Java.png" alt="Java" title="Java">
+                    <img src="icons/Python.png" alt="Python" title="Python">
+                    <img src="icons/PHP.svg" alt="PHP" title="PHP">
+                    <img src="icons/SpringBoot.png" alt="Spring Boot" title="Spring Boot">
+                </div>
+            </div>
+
+            <div class="marquee marquee-reverse" data-marquee>
+                <div class="marquee-track">
+                    <img src="icons/Node.png" alt="Node.js" title="Node.js">
+                    <img class="icon-mono" src="icons/Express.svg" alt="Express.js" title="Express.js">
+                    <img src="icons/Django.png" alt="Django" title="Django">
+                    <img src="icons/SQL.png" alt="SQL" title="SQL">
+                    <img src="icons/postgresql.png" alt="PostgreSQL" title="PostgreSQL">
+                    <img src="icons/MySQL.svg" alt="MySQL" title="MySQL">
+                    <img src="icons/MongoDB.png" alt="MongoDB" title="MongoDB">
+                    <img src="icons/Azure.svg" alt="Azure" title="Azure">
+                    <img src="icons/Docker.png" alt="Docker" title="Docker">
+                    <img src="icons/Git.png" alt="Git" title="Git">
+                    <img src="icons/gitlab.png" alt="GitLab CI/CD" title="GitLab CI/CD">
+                    <img src="icons/Jira.png" alt="Jira" title="Jira">
+                    <img src="icons/Firebase.svg" alt="Firebase" title="Firebase">
+                    <img src="icons/Postman.svg" alt="Postman" title="Postman">
+                    <img src="icons/Stripe.svg" alt="Stripe" title="Stripe">
+                    <img src="icons/Figma.svg" alt="Figma" title="Figma">
+                    <img src="icons/Claude.svg" alt="Claude" title="Claude">
+                </div>
+            </div>
+        </div>
+
+        <!-- Full technical skill list -->
+        <div class="skill-matrix fade-effect">
+            <span class="label label-centered">TECHNICAL SKILLS</span>
+
+            <div class="skill-grid">
+                <div class="skill-group">
+                    <span class="skill-group-name">Languages</span>
+                    <ul class="tags">
+                        <li>C#</li><li>JavaScript</li><li>TypeScript</li><li>Python</li>
+                        <li>Java</li><li>SQL</li><li>PHP</li>
+                    </ul>
                 </div>
 
-                <div>
-                    <img src="icons/Django.png" alt="Django Logo">
-                    <img src="icons/Python.png" alt="Python Logo">
-                    <img src="icons/Node.png" alt="Node Logo">
-                    <img src="icons/MongoDB.png" alt="MongoDB Logo">
-                    <img src="icons/SpringBoot.png" alt="SpringBoot Logo">
-                    <img src="icons/Docker.png" alt="SpringBoot Logo">
-                    <img src="icons/gitlab.png" alt="gitlab Logo">
-                    <img src="icons/postgresql.png" alt="postgresql Logo">
+                <div class="skill-group">
+                    <span class="skill-group-name">Frontend</span>
+                    <ul class="tags">
+                        <li>React</li><li>Vuetify</li><li>HTML</li><li>CSS</li>
+                        <li>Shopify</li><li>WordPress</li><li>Squarespace</li>
+                    </ul>
                 </div>
+
+                <div class="skill-group">
+                    <span class="skill-group-name">Backend</span>
+                    <ul class="tags">
+                        <li>ASP.NET</li><li>.NET</li><li>Node.js</li><li>Django</li>
+                        <li>Spring Boot</li><li>REST APIs</li><li>Docker</li><li>Heroku</li>
+                    </ul>
                 </div>
-        
-                <div class="languages fade-effect">
-                    <p>LANGUAGES</p>
-                    <img src="icons/russian.png" alt="Russian Logo">
-                    <img src="icons/english.png" alt="English Logo">
-                    <img src="icons/vietnamese.png" alt="Vietnamese Logo">
-                </div>   
-    </div>
 
-    </div>
+                <div class="skill-group">
+                    <span class="skill-group-name">Databases</span>
+                    <ul class="tags">
+                        <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Access</li>
+                    </ul>
+                </div>
 
-    <div class="image-of-me fade-effect">
-        <img src="image-of-me.png" alt="image of me">
-    </div>
+                <div class="skill-group">
+                    <span class="skill-group-name">Tools</span>
+                    <ul class="tags">
+                        <li>Git/GitHub</li><li>GitLab CI/CD</li><li>Azure</li><li>Azure DevOps</li>
+                        <li>Jira</li><li>Firebase</li><li>SSMS</li><li>Postman</li><li>Stripe</li><li>Claude</li>
+                    </ul>
+                </div>
 
+                <div class="skill-group">
+                    <span class="skill-group-name">Design</span>
+                    <ul class="tags">
+                        <li>Figma</li><li>Canva</li><li>Photoshop</li><li>Illustrator</li><li>Premiere</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="languages fade-effect">
+            <span class="label label-centered">LANGUAGES</span>
+            <div class="language-row">
+                <figure><img src="icons/english.png" alt=""><figcaption>English</figcaption></figure>
+                <figure><img src="icons/vietnamese.png" alt=""><figcaption>Vietnamese</figcaption></figure>
+                <figure><img src="icons/russian.png" alt=""><figcaption>Russian</figcaption></figure>
+            </div>
+        </div>
     </section>
 
-    <!-- PORTFOLIO SECTION -->
-    <section id="portfolio" class="portfolioSection">
-        <p class="portfolioHeading">PORTFOLIOS</p>
-        
-        <div class="portfolio-item fade-effect">
-            <div class="projectSection1 ">
-                <h2 class="project-name1 ">Astronomy Website</h2>
-                    <div class="project-video">
-                        <div class="formats">
-                            <div class="monitor-container">
-                                <img class="monitor" id="monitor-project-1" src="monitor.png" alt="monitor format">
-                                <video class="video-overlay" id="video1" src="projects-videos/astronomy-video-website.mp4" autoplay loop muted></video>
-                            </div>
-                        
-                        
-
-                            <div class="reflections">
-                                <video class="video-monitor-reflection" id="video-reflection1" src="projects-videos/astronomy-video-website.mp4" autoplay loop muted></video>
-                                <img class="monitorReflectionRegular" id="monitor-project-1" src="monitor.png" alt="monitor reflection">
-                            </div>
-                             
-                </div>
-                
-                <div class="portfolio-buttons-paragraph-section">
-                    <div class="project-description">
-                        <p>This unfinished website was created for Dalhousie Astronomy Society.
-                            The languages used in these project include css,html,javascript, and also react
-                            showcasing a diverse set of skills in web development. </p>
-    
-                        </div>
-
-                
-                <div class="portfolio-buttons"> 
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/astronomy-website-react')">VIEW CODE</button>
-                    <button class="live-preview"onclick="livePreview('https://tungng0b00.github.io/astronomy-website-react/#/')">LIVE PREVIEW</button>
-                </div>
-                </div>
-
-                
-            </div>
-
-            <div class="projectSection2 fade-effect">
-                <h2 class="project-name2 fade-effect">Zoom Clone</h2>
-                    <div class="project-video">
-                         
-                <div class="portfolio-buttons-paragraph-section">
-                    <div class="project-description">
-                        <p>The group project's aim is to develop a Zoom alternative that provides one-way filters for the users.
-                             This apllication will used for various studies conducted by Dr. Rina Wehbe, Yasaman Eskandari,
-                              and Dr. Keiko Katsuragawa </p>
-    
-                        </div>
-
-                
-                <div class="portfolio-buttons"> 
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/zoom-clone-group-project')">VIEW CODE</button>
-                    <button class="live-preview" id="unavailable-button">LIVE PREVIEW
-                        <span class="tooltip-text">due to GitHub limitations, the link is unavailable. However,
-                            you can access it by going through the instruction in README.nd.
-                        </span>
-                    </button>
-                    
-                </div>
-                </div>
-                        <div class="formats fade-effect">
-                            <div class="monitor-container">
-                                <img class="monitor" id="monitor-project-1" src="monitor.png" alt="monitor format">
-                                <video class="video-overlay2" id="video2" src="projects-videos/zoom-clone-video.mp4" autoplay loop muted></video>
-                            </div>
-                        
-                        
-
-                            <div class="reflections">
-                                <video class="video-monitor-reflection2" id="video-reflection2" src="projects-videos/zoom-clone-video.mp4" autoplay loop muted></video>
-                                <img class="monitorReflectionRegular" id="monitor-project-1" src="monitor.png" alt="monitor reflection">
-                            </div>
-                             
-                </div>
-               
-            
-                
-            </div>
-
-
-            
-
- 
+    <!-- ============================================================
+         EXPERIENCE
+         ============================================================ -->
+    <section class="section experience" id="experience">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Where I've worked</span>
+            <h2 class="section-title">EXPERIENCE</h2>
         </div>
 
-        <div class="projectSection3 ">
-            <h2 class="project-name1 ">Ocean Tracking Network</h2>
-                <div class="project-video">
-                    <div class="formats">
-                        <div class="monitor-container">
-                            <img class="monitor" id="monitor-project-1" src="monitor.png" alt="monitor format">
-                            <video class="video-overlay" id="video1" src="projects-videos/ocean-tracking-network.mp4" autoplay loop muted></video>
-                        </div>
-                    
-                    
+        <div class="timeline">
 
-                        <div class="reflections">
-                            <video class="video-monitor-reflection" id="video-reflection1" src="projects-videos/ocean-tracking-network.mp4" autoplay loop muted></video>
-                            <img class="monitorReflectionRegular" id="monitor-project-1" src="monitor.png" alt="monitor reflection">
-                        </div>
-                         
-            </div>
-            
-            <div class="portfolio-buttons-paragraph-section">
-                <div class="project-description">
-                    <p>This full-stack web app was built for a job interview, using React, MySQL, and GitLab CI/CD pipelines with Docker for deployment.
-                         It features SQL-driven interactive graphs and integrates jQuery for dynamic 
-                        functionality, showcasing scalable, data-driven development and modern DevOps practices. </p>
+            <article class="timeline-item fade-effect">
+                <div class="timeline-when">Jan 2026 - Aug 2026</div>
+                <div class="timeline-body">
+                    <h3 class="timeline-role">Software Developer <span class="timeline-type">full-time co-op</span></h3>
+                    <p class="timeline-org">Magnet Forensics <span class="timeline-place">Halifax, NS</span></p>
+                    <ul class="timeline-points">
+                        <li>Developed and maintained C#/.NET features for Magnet Axiom, a digital forensics platform, delivering against Jira-tracked tickets across an 8-month placement.</li>
+                        <li>Collaborated in an Agile team, participating in code reviews, sprint planning and daily standups to ship production features.</li>
+                        <li>Debugged and resolved issues across the codebase, improving product reliability and maintainability.</li>
+                        <li>Wrote and maintained automated tests to validate functionality and prevent regressions.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>C#</li><li>.NET</li><li>Agile</li><li>Jira</li><li>Automated testing</li>
+                    </ul>
+                </div>
+            </article>
 
+            <article class="timeline-item fade-effect">
+                <div class="timeline-when">May 2025 - Aug 2025</div>
+                <div class="timeline-body">
+                    <h3 class="timeline-role">Application Developer <span class="timeline-type">full-time co-op</span></h3>
+                    <p class="timeline-org">ImmediaC <span class="timeline-place">Halifax, NS</span></p>
+                    <ul class="timeline-points">
+                        <li>Built and maintained ASP.NET/C# applications with a focus on scalability and maintainability.</li>
+                        <li>Deployed and managed Azure cloud solutions, increasing application reliability and security.</li>
+                        <li>Designed the database, frontend (Vuetify) and backend (.NET) of a fully functional client website.</li>
+                        <li>Led development of 60% of a live ticketing platform, integrating Stripe for payments and designing the relational schema in LucidChart.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>ASP.NET</li><li>C#</li><li>Azure</li><li>Vuetify</li><li>Stripe</li><li>SQL</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="timeline-item fade-effect">
+                <div class="timeline-when">Sept 2024 - Dec 2024</div>
+                <div class="timeline-body">
+                    <h3 class="timeline-role">Software Developer <span class="timeline-type">full-time co-op</span></h3>
+                    <p class="timeline-org">CEOTR - Ocean Tracking Network <span class="timeline-place">Halifax, NS</span></p>
+                    <ul class="timeline-points">
+                        <li>Standardized dataset integration with Django/Python, cutting manual processing time by 20%.</li>
+                        <li>Optimized PostgreSQL queries, reducing response times.</li>
+                        <li>Automated deployments via Git CI/CD pipelines, saving 40% of deployment time and lowering production errors.</li>
+                        <li>Coordinated progress in Jira for clear task assignments and deadlines.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>Django</li><li>Python</li><li>PostgreSQL</li><li>CI/CD</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="timeline-item fade-effect">
+                <div class="timeline-when">Sept 2024 - Dec 2024</div>
+                <div class="timeline-body">
+                    <h3 class="timeline-role">Full-Stack Developer &amp; Web Designer</h3>
+                    <p class="timeline-org">Freelance <span class="timeline-place">Halifax, NS</span></p>
+                    <ul class="timeline-points">
+                        <li>Built responsive web apps with Node.js, MongoDB, Express.js and EJS templates.</li>
+                        <li>Cut load time by 25% and boosted user retention by 15%.</li>
+                        <li>Designed UI/UX in Canva and Figma, improving engagement and usability.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>Node.js</li><li>MongoDB</li><li>Express.js</li><li>Figma</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="timeline-item fade-effect">
+                <div class="timeline-when">Sept 2021 - Sept 2022</div>
+                <div class="timeline-body">
+                    <h3 class="timeline-role">Founder - Shopify &amp; Etsy E-commerce</h3>
+                    <p class="timeline-org">The Alchemist's Art</p>
+                    <ul class="timeline-points">
+                        <li>Launched an e-commerce startup generating $8K in revenue in its first year.</li>
+                        <li>Increased traffic 40% and sales 25% through SEO and social media campaigns.</li>
+                        <li>Designed a responsive storefront around UX best practices, raising engagement 30%.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>Shopify</li><li>SEO</li><li>UX</li>
+                    </ul>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PORTFOLIO
+         ============================================================ -->
+    <section class="section portfolio" id="portfolio">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Selected work</span>
+            <h2 class="section-title">PORTFOLIO</h2>
+        </div>
+
+        <div class="projects">
+
+            <article class="project fade-effect">
+                <div class="project-media">
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/ocean-tracking-network.mp4" poster="posters/ocean-tracking-network.jpg" preload="none" loop muted playsinline></video>
                     </div>
-
-            
-                    <div class="portfolio-buttons"> 
-                        <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/ocean-tracking-network')">VIEW CODE</button>
-                        <button class="live-preview" id="unavailable-button">LIVE PREVIEW
-                            <span class="tooltip-text">due to GitHub limitations, the link is unavailable. However,
-                                you can access it by going through the instruction in README.nd.
-                            </span>
+                </div>
+                <div class="project-info">
+                    <span class="project-index">01</span>
+                    <h3 class="project-title">Ocean Tracking Network</h3>
+                    <p class="project-desc">
+                        A full-stack web app built with React, MySQL and GitLab CI/CD pipelines with
+                        Docker for deployment. It features SQL-driven interactive graphs and uses
+                        jQuery for dynamic behaviour, demonstrating scalable, data-driven development
+                        and modern DevOps practices.
+                    </p>
+                    <ul class="tags">
+                        <li>React</li><li>MySQL</li><li>Docker</li><li>GitLab CI/CD</li><li>jQuery</li>
+                    </ul>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/ocean-tracking-network')">VIEW CODE</button>
+                        <button class="btn btn-muted">LIVE PREVIEW
+                            <span class="tooltip">Due to GitHub limitations this demo cannot be hosted. You can run it locally by following the instructions in the README.md.</span>
                         </button>
-                        
                     </div>
-            </div>
+                </div>
+            </article>
 
-
-            
-
-            
-        </div>
-
-        <div class="projectSection4 fade-effect">
-            <h2 class="project-name2 fade-effect">Lacreme Bakery Website</h2>
-                <div class="project-video">
-                     
-            <div class="portfolio-buttons-paragraph-section">
-                <div class="project-description">
-                    <p>Developed a freelance project to enhance Lacreme, a bakery based in Vietnam, by integrating dynamic features to improve the user experience. 
-                        Utilized MongoDB and Node.js to build a scalable backend, enabling smooth data handling and user interactions.
-                        Technologies used were Express.js, MongoDB, Node.js, CSS, JavaScript</p>
-
+            <article class="project fade-effect">
+                <div class="project-media">
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/lacreme-video.mp4" poster="posters/lacreme-video.jpg" preload="none" loop muted playsinline></video>
                     </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-index">02</span>
+                    <h3 class="project-title">La Creme Bakery</h3>
+                    <p class="project-desc">
+                        A freelance project for La Creme, a bakery based in Vietnam, adding dynamic
+                        features to improve the customer experience. MongoDB and Node.js power a
+                        scalable backend for smooth data handling and user interactions.
+                    </p>
+                    <ul class="tags">
+                        <li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>JavaScript</li><li>CSS</li>
+                    </ul>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/Lacreme-website')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://heroku-kvxq.onrender.com')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+            </article>
 
-            
-            <div class="portfolio-buttons"> 
-                <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/Lacreme-website')">VIEW CODE</button>
-                <button class="live-preview"onclick="livePreview('http://www.lacremevn.site/')">LIVE PREVIEW</button>
-                </button>
-                
-            </div>
-            </div>
-                    <div class="formats fade-effect">
-                        <div class="monitor-container">
-                            <img class="monitor" id="monitor-project-1" src="monitor.png" alt="monitor format">
-                            <video class="video-overlay2" id="video2" src="projects-videos/lacreme-video.mp4" autoplay loop muted></video>
-                        </div>
-                    
-                    
+            <article class="project fade-effect">
+                <div class="project-media">
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/astronomy-video-website.mp4" poster="posters/astronomy-video-website.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-index">03</span>
+                    <h3 class="project-title">Astronomy Website</h3>
+                    <p class="project-desc">
+                        A website built for the Dalhousie Astronomy Society, presenting society
+                        events and astronomy content through an interactive interface. Built with
+                        React on top of HTML, CSS and JavaScript.
+                    </p>
+                    <ul class="tags">
+                        <li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+                    </ul>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/astronomy-website-react')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/astronomy-website-react/#/')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+            </article>
 
-                        <div class="reflections">
-                            <video class="video-monitor-reflection2" id="video-reflection2" src="projects-videos/lacreme-video.mp4" autoplay loop muted></video>
-                            <img class="monitorReflectionRegular" id="monitor-project-1" src="monitor.png" alt="monitor reflection">
-                        </div>
-                         
-            </div>
-           
-        
-            
+            <article class="project fade-effect">
+                <div class="project-media">
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/zoom-clone-video.mp4" poster="posters/zoom-clone-video.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-index">04</span>
+                    <h3 class="project-title">Zoom Clone</h3>
+                    <p class="project-desc">
+                        A group project building a Zoom alternative that provides one-way filters
+                        for its users. The application is used for research studies conducted by
+                        Dr. Rina Wehbe, Yasaman Eskandari and Dr. Keiko Katsuragawa.
+                    </p>
+                    <ul class="tags">
+                        <li>JavaScript</li><li>Node.js</li><li>WebRTC</li><li>Group project</li>
+                    </ul>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/zoom-clone-group-project')">VIEW CODE</button>
+                        <button class="btn btn-muted">LIVE PREVIEW
+                            <span class="tooltip">Due to GitHub limitations this demo cannot be hosted. You can run it locally by following the instructions in the README.md.</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
         </div>
     </section>
-    
 
-    <!--Slideshow of Odin Project's projects -->
-
-    <div class="slideshow-container fade-effect">
-        <h2 class="odin-title fade-effect">ODIN PROJECTS PORTFOLIO</h2>
-        <div class="mySlides fade">
-
-            <h3>Sign Up Form</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%"  alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-1.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/Sign-up-and-Login-Page')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/Sign-up-and-Login-Page/src/signup.html')">LIVE PREVIEW</button>
-                </div>
-            </div>
-        </div>
-    
-        <div class="mySlides fade fade-effect">
-          
-            <h3>Dashboard</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%"  alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-2.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/dashboard')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/dashboard/dashboard.html')">LIVE PREVIEW</button>
-                </div>
-            </div>
-        </div>
-    
-        <div class="mySlides fade">
-      
-            <h3>Rock Paper Scissor Game</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%"  alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-3.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/rock-paper-scissor-game')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/rock-paper-scissor-game/index%2010.15.03.html')">LIVE PREVIEW</button>
-                </div>
-            </div>
-        </div>
-    
-        <div class="mySlides fade">
-           
-            <h3>Etch-A-Sketch</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%"  alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-4.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/etch-a-sketch')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/etch-a-sketch/')">LIVE PREVIEW</button>
-                </div>
-            </div>
-            
+    <!-- ============================================================
+         ODIN PROJECTS
+         ============================================================ -->
+    <section class="section odin" id="odin">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Fundamentals practice</span>
+            <h2 class="section-title">ODIN PROJECTS</h2>
         </div>
 
-        <div class="mySlides fade">
-          
-            <h3>Calculator</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%"  alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-5.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/calculator')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/calculator/')">LIVE PREVIEW</button>
+        <div class="slideshow fade-effect">
+
+            <button class="slide-nav slide-prev" onclick="plusSlides(-1)" aria-label="Previous project">&#10094;</button>
+            <button class="slide-nav slide-next" onclick="plusSlides(1)" aria-label="Next project">&#10095;</button>
+
+            <div class="slides">
+
+                <div class="slide">
+                    <h3 class="slide-title">Sign Up Form</h3>
+                    <p class="slide-desc">Form validation and responsive layout practice in vanilla JavaScript.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-1.mp4" poster="posters/project-1.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/Sign-up-and-Login-Page')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/Sign-up-and-Login-Page/src/signup.html')">LIVE PREVIEW</button>
+                    </div>
                 </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Dashboard</h3>
+                    <p class="slide-desc">An admin layout built with CSS Grid, no framework involved.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-2.mp4" poster="posters/project-2.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/dashboard')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/dashboard/dashboard.html')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Rock Paper Scissors</h3>
+                    <p class="slide-desc">Game loop, score state and DOM updates in plain JavaScript.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-3.mp4" poster="posters/project-3.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/rock-paper-scissor-game')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/rock-paper-scissor-game/index%2010.15.03.html')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Etch-A-Sketch</h3>
+                    <p class="slide-desc">A resizable pixel grid with colour, rainbow and eraser modes.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-4.mp4" poster="posters/project-4.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/etch-a-sketch')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/etch-a-sketch/')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Calculator</h3>
+                    <p class="slide-desc">Chained operations and keyboard input, including the awkward edge cases.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-5.mp4" poster="posters/project-5.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/calculator')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/calculator/')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Library</h3>
+                    <p class="slide-desc">Object constructors and browser persistence for a reading list.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-6.mp4" poster="posters/project-6.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/library')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/library/Library.html')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Restaurant Page</h3>
+                    <p class="slide-desc">A tabbed single-page site assembled from ES modules with Webpack.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-7.mp4" poster="posters/project-7.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/Restpage')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/Restpage/dist/index.html')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <h3 class="slide-title">Tic Tac Toe</h3>
+                    <p class="slide-desc">Module-pattern game state with win and draw detection.</p>
+                    <div class="screen">
+                        <img class="screen-frame" src="monitor.png" alt="">
+                        <video class="screen-video" data-src="projects-videos/project-8.mp4" poster="posters/project-8.jpg" preload="none" loop muted playsinline></video>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewCode('https://github.com/TUNGNG0B00/tictactoe')">VIEW CODE</button>
+                        <button class="btn" onclick="livePreview('https://tungng0b00.github.io/tictactoe/tictactoe.html')">LIVE PREVIEW</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dots">
+                <button class="dot" type="button" onclick="currentSlide(1)" aria-label="Go to project 1"></button>
+                <button class="dot" type="button" onclick="currentSlide(2)" aria-label="Go to project 2"></button>
+                <button class="dot" type="button" onclick="currentSlide(3)" aria-label="Go to project 3"></button>
+                <button class="dot" type="button" onclick="currentSlide(4)" aria-label="Go to project 4"></button>
+                <button class="dot" type="button" onclick="currentSlide(5)" aria-label="Go to project 5"></button>
+                <button class="dot" type="button" onclick="currentSlide(6)" aria-label="Go to project 6"></button>
+                <button class="dot" type="button" onclick="currentSlide(7)" aria-label="Go to project 7"></button>
+                <button class="dot" type="button" onclick="currentSlide(8)" aria-label="Go to project 8"></button>
             </div>
         </div>
+    </section>
 
-        <div class="mySlides fade">
-           
-            <h3>Library</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%"  alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-6.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/library')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/library/Library.html')">LIVE PREVIEW</button>
-                </div>
-            </div>
-            
+    <!-- ============================================================
+         CONTACT
+         ============================================================ -->
+    <section class="section contact" id="contact">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Say hello</span>
+            <h2 class="section-title">GET IN TOUCH</h2>
         </div>
 
-        <div class="mySlides fade">
-           
-            <h3>Restaurant Page</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%" alt="monitor format">
-                <video class="monitor-odin-format" src="projects-videos/project-7.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/Restpage')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/Restpage/dist/index.html')">LIVE PREVIEW</button>
-                </div>
-            </div>
-            
-        </div>
+        <p class="contact-intro fade-effect">
+            Graduating December 2026 and open to software developer roles and co-op placements.
+        </p>
 
-        <div class="mySlides fade">
-           
-            <h3>Tic Tac Toe</h3>
-    
-            <div class="monitor-container">
-                <img src="monitor.png" style="width:100%">
-                <video class="monitor-odin-format" src="projects-videos/project-8.mp4" autoplay loop muted></video>
-                <div class="portfolio-buttons-odin">
-                    <button class="view-code" onclick="viewCode('https://github.com/TUNGNG0B00/tictactoe')">VIEW CODE</button>
-                    <button class="live-preview" onclick="livePreview('https://tungng0b00.github.io/tictactoe/tictactoe.html')">LIVE PREVIEW</button>
-                </div>
-            </div>
-            
+        <div class="contact-links fade-effect">
+            <a class="contact-link contact-link-primary" href="mailto:ngotung0804@gmail.com">Email</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/tung-ngo-72a63918a/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="contact-link" href="https://github.com/TUNGNG0B00" target="_blank" rel="noopener">GitHub</a>
+            <a class="contact-link" href="https://www.canva.com/design/DAGInR8bPKs/M3IWF6jaHe_Mu2Gv-TPzsw/view" target="_blank" rel="noopener">Design Portfolio</a>
         </div>
-    
-
-        
-    
-        <a class="prev" onclick="plusSlides(-1)" >❮</a>
-        <a class="next" onclick="plusSlides(1)" > ❯</a>
-    
-    </div>
-    <br>
-    
-    <div style="text-align:center">
-        <span class="dot" onclick="currentSlide(1)"></span>
-        <span class="dot" onclick="currentSlide(2)"></span>
-        <span class="dot" onclick="currentSlide(3)"></span>
-        <span class="dot" onclick="currentSlide(4)"></span>
-        <span class="dot" onclick="currentSlide(5)"></span>
-        <span class="dot" onclick="currentSlide(6)"></span>
-        <span class="dot" onclick="currentSlide(7)"></span>
-        <span class="dot" onclick="currentSlide(8)"></span>
-    </div>
-    
+    </section>
 
     <footer>
-        <p>my email: tn610084@dal.ca</p>
+        <div class="footer-links">
+            <a href="mailto:ngotung0804@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/tung-ngo-72a63918a/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/TUNGNG0B00" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p>Tung Ngo &middot; Halifax, NS &middot; <a href="mailto:ngotung0804@gmail.com">ngotung0804@gmail.com</a></p>
+        <p class="footer-note">Built from scratch with HTML, CSS and JavaScript. No frameworks.</p>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.ripples/0.5.3/jquery.ripples.min.js"></script>
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+        <span class="to-top-arrow"></span>
+    </button>
 
-    <script>
-
-        //scroll down if link buttons about or portfolios are clicked
-function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-    }
-}
-
-function viewCode(url) {
-    window.open(url, '_blank');
-}
-
-function livePreview(url) {
-    window.open(url, '_blank');
-}
-
-
-document.addEventListener('DOMContentLoaded', function() {
-    const greetings = ['Hello', 'Привет', 'Bonjour']; // English, Russian, French
-    const greetingDiv = document.getElementById('greetingText');
-    const loadingScreen = document.getElementById('loadingScreen');
-    let greetingIndex = 0;
-
-    function changeGreeting() {
-        // Fade out the current greeting
-        greetingDiv.style.opacity = 0;
-
-        // Wait for the fade-out to complete
-        setTimeout(() => {
-            if (greetingIndex >= greetings.length) {
-                loadingScreen.style.opacity = '0';
-                document.body.style.overflow = 'auto'; // Enable scrolling if disabled
-
-                setTimeout(() => {
-                    loadingScreen.parentNode.removeChild(loadingScreen);
-                }, 1000); 
-            } else {
-                // Update to the next greeting and fade it in
-                greetingDiv.textContent = greetings[greetingIndex++];
-                greetingDiv.style.opacity = 1;
-            }
-        }, 200); // Match this delay with fade-out transition time in CSS
-    }
-
-    // Show the first greeting shortly after the page is visible
-    setTimeout(() => {
-        greetingDiv.textContent = greetings[greetingIndex++];
-        greetingDiv.style.opacity = 1;
-        setInterval(changeGreeting, 3000); 
-    }, 50);
-});
-
-
-
-//slideshow
-let slideIndex = 0;
-showSlides(slideIndex);
-
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-function showSlides(n) {
- 
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
- 
-  //move back if out of range
-  if (n > slides.length) {slideIndex = 1}    
-  if (n < 1) {slideIndex = slides.length}
-  
-
-  //hide all the slides
-for (const slide of slides) {
-  slide.style.display = "none";
-}
-
-for (const dot of dots) {
-  dot.classList.remove("active");
-}
-
-//show the current slide
-  slides[slideIndex-1].style.display = "block";  
-  dots[slideIndex-1].className += " active";
-}
-
-//water ripple effect
-$('.background-section').ripples({
-   resolution: 512,
-   dropRadius: 20, // radius of the ripple
-   perturbance: 0.04,
-});
-
-
-
-//loading page function
-
-document.addEventListener('DOMContentLoaded', function() {
-    const greetings = ['Hello', 'Привет', 'Bonjour']; // English, Russian, French
-    const greetingDiv = document.getElementById('greetingText');
-    const loadingScreen = document.getElementById('loadingScreen');
-    let greetingIndex = 0;
-
-    // Immediately show the first greeting
-    greetingDiv.textContent = greetings[greetingIndex++];
-    greetingDiv.style.opacity = 1;
-
-    function changeGreeting() {
-        greetingDiv.style.opacity = 0;
-
-        setTimeout(() => {
-            // Check if all greetings have been shown
-            if (greetingIndex >= greetings.length) {
-                loadingScreen.style.opacity = 0;
-                setTimeout(() => {
-                    loadingScreen.parentNode.removeChild(loadingScreen);
-                    document.body.style.overflow = 'auto'; // Restore scrolling
-                }, 1000); // Allow fade out before removal
-            } else {
-                greetingDiv.textContent = greetings[greetingIndex++];
-                greetingDiv.style.opacity = 1;
-            }
-        }, 200); 
-    }
-
- 
-    const greetingInterval = setInterval(() => {
-        changeGreeting();
-        if (greetingIndex >= greetings.length) {
-            clearInterval(greetingInterval);
-        }
-    }, 1000); 
-});
-
-
-
-
-function switchMode(checkbox){
-    const background = document.getElementById('background-everything');
-      const switchSlider = document.getElementsByClassName('slider')[0];
-      const buttons = document.getElementsByTagName('button');
-      const prev = document.getElementsByClassName('prev')[0];
-      const next = document.getElementsByClassName('next')[0];
-      const backgroundSection=document.getElementsByClassName('background-section')[0];
-      const backgroundDay = document.getElementById('background-day');
-      const backgroundNight = document.getElementById('background-night');
-
-        var image = document.getElementsByClassName('icon-day-night')[0]; // [0] to get the first element
-        if(checkbox.checked){
-            image.src = 'nighticon.png'; 
-            image.alt = 'night icon';
-            background.style.background = '#101010';
-            
-        
-            background.style.color='white';
-            switchSlider.style.backgroundColor='white';
-            switchSlider.className='slider night-mode';
-            prev.style.color='white';
-            next.style.color='white';
-            backgroundDay.style.opacity = 0;
-            backgroundNight.style.opacity = 1;
-
-
-            for (let button of buttons) {
-                button.style.color = 'black';
-            button.style.backgroundColor = 'white';
-        }
-        
-       
-        } else {
-            image.src = 'dayicon.png'; 
-            image.alt = 'day icon';
-            background.style.background='white';
-            background.style.color='black';
-            switchSlider.style.backgroundColor='black';
-            switchSlider.className='slider day-mode';
-            prev.style.color='black';
-            next.style.color='black';
-             backgroundDay.style.opacity = 1;
-        backgroundNight.style.opacity = 0;
-            for (let button of buttons) {
-            button.style.color = 'white';
-            button.style.backgroundColor = 'black';
-        }
-
-    
-
-
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-    
-    const options = {
-        root: null, // Observing for viewport
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-
-    // Callback function to execute when changes are observed
-    const observer = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible'); // Add visible to fade in
-            } else {
-                entry.target.classList.remove('visible'); // Remove to fade out
-            }
-        });
-    }, options);
-
-    // Target elements to observe
-    const targets = document.querySelectorAll('.fade-effect');
-    targets.forEach(target => {
-        observer.observe(target); 
-    });
-});
-
-
-function hideScrollText() {
-
-    const scrollText = document.getElementById("scrollText");
-
-    // Using window.scrollY for better compatibility
-    if (window.scrollY > 20) {
-        scrollText.classList.add("hide");
-
-    } else {
-        scrollText.classList.remove("hide");
-  
-    }
-}
-
-
-// Attach the function to window scroll event
-window.addEventListener('scroll', hideScrollText);
-
-
-    </script>
+    <script src="main.js"></script>
 
 </body>
 </html>
