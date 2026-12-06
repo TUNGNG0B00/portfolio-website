@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design portfolio of Tung Ngo, a software developer in Halifax, NS: website and UI designs, some built in code, plus graphic design for e-commerce and social media.">
+    <meta name="author" content="Tung Ngo">
+    <meta name="theme-color" content="#0b1026">
+
+    <!-- Link preview -->
+    <meta property="og:title" content="Design Portfolio - Tung Ngo">
+    <meta property="og:description" content="Website and UI design, some of it built in code, plus graphic design. Tung Ngo, Halifax NS.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tungng0b00.github.io/portfolio-website/html/design.html">
+    <meta property="og:image" content="https://tungng0b00.github.io/portfolio-website/html/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tung Ngo - Design Portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tungng0b00.github.io/portfolio-website/html/og-image.jpg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="design.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="canonical" href="https://tungng0b00.github.io/portfolio-website/html/design.html">
+    <title>Design Portfolio - Tung Ngo</title>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#intro">Skip to content</a>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         PRIMARY NAVIGATION - same bar as the home page; the home
+         sections are linked across pages.
+         ============================================================ -->
+    <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav-brand" href="home.html">TUNG NGO</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="sr-only">Menu</span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="home.html#about">About</a></li>
+            <li><a href="home.html#experience">Experience</a></li>
+            <li><a href="home.html#portfolio">Portfolio</a></li>
+            <li><a href="design.html" class="is-current" aria-current="page">Design</a></li>
+            <li><a href="home.html#contact">Contact</a></li>
+        </ul>
+
+        <div class="switch-container">
+            <img class="icon-day-night" src="dayicon.png" alt="">
+            <label class="switch">
+                <input type="checkbox" onchange="switchMode(this)" aria-label="Toggle day and night mode">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         HERO - the same CSS sky as the home page, shorter
+         ============================================================ -->
+    <header class="hero hero-compact" id="top">
+
+        <div class="sky" aria-hidden="true">
+            <div class="sky-layer sky-day"></div>
+            <div class="sky-layer sky-night"></div>
+            <div class="sun"></div>
+            <div class="moon"></div>
+            <div class="stars stars-a"></div>
+            <div class="stars stars-b"></div>
+            <div class="stars stars-c"></div>
+            <div class="clouds clouds-1"></div>
+            <div class="clouds clouds-2"></div>
+            <div class="horizon"></div>
+        </div>
+
+        <div class="hero-content">
+            <p class="subhead" data-reflect-sub="TUNG NGO">TUNG NGO</p>
+            <h1 class="mainhead" data-reflect="DESIGN">DESIGN</h1>
+            <p class="hero-tagline">Web design &middot; UI prototypes &middot; Graphic design</p>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         INTRO
+         ============================================================ -->
+    <section class="section" id="intro">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">A developer who designs</span>
+            <h2 class="section-title">DESIGN PORTFOLIO</h2>
+        </div>
+
+        <p class="design-intro fade-effect">
+            I like owning a screen from the first sketch to the shipped code. These are websites
+            and interfaces I designed, two of which I then built myself, plus graphic work for
+            my own online store and my sister's bakery. Select any image to see it full size.
+        </p>
+
+        <div class="design-jump fade-effect">
+            <a class="contact-link" href="#web">Website design</a>
+            <a class="contact-link" href="#graphic">Graphic design</a>
+            <a class="contact-link" href="home.html#portfolio">Code projects</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         WEBSITE DESIGN
+         ============================================================ -->
+    <section class="section" id="web">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Screens and flows</span>
+            <h2 class="section-title">WEBSITE DESIGN</h2>
+        </div>
+
+        <div class="cases">
+
+            <!-- La Creme Vision -->
+            <article class="case" id="lacreme">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">01</span>
+                        <h3 class="case-title">La Cr&egrave;me Vision</h3>
+                        <p class="case-kind">Bakery website &middot; Desktop &amp; mobile &middot; Designed and built</p>
+                        <ul class="tags">
+                            <li>Canva</li><li>Responsive</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            A website for my sister's bakery. I designed the desktop and mobile
+                            layouts first, then built the site with Node.js, Express and MongoDB.
+                        </p>
+                        <ul class="case-points">
+                            <li><strong>The brief:</strong> strong SEO, and the site in both English and Vietnamese, with a language switch.</li>
+                            <li><strong>The look:</strong> a warm cream-and-cocoa palette with a serif display face, so the site feels like the desserts rather than a generic shop template.</li>
+                            <li><strong>Ordering:</strong> each dessert shows its description, price, quantity and Add to Cart side by side, so ordering takes one screen.</li>
+                            <li><strong>Mobile:</strong> the same content reflows into a single column behind a menu button, with the call to action kept above the fold.</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" onclick="livePreview('https://heroku-kvxq.onrender.com')">LIVE PREVIEW</button>
+                            <button class="btn" onclick="viewCode('https://github.com/TUNGNG0B00/Lacreme-website')">VIEW CODE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="gallery-sub fade-effect">DESKTOP</span>
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="lacreme" data-caption="La Crème Vision, desktop: home">
+                        <img src="design/lacreme-desktop-1.webp" width="1500" height="937" loading="lazy" alt="La Crème Vision desktop home page with a hot chocolate photo and an Order Now button">
+                    </button>
+                    <button class="shot" type="button" data-group="lacreme" data-caption="La Crème Vision, desktop: menu and ordering">
+                        <img src="design/lacreme-desktop-3.webp" width="1500" height="937" loading="lazy" alt="La Crème Vision desktop menu with dessert list, price, quantity and Add to Cart">
+                    </button>
+                </div>
+
+                <span class="gallery-sub fade-effect">MOBILE</span>
+                <div class="gallery gallery-phones fade-effect">
+                    <button class="shot shot-phone" type="button" data-group="lacreme" data-caption="La Crème Vision, mobile: home">
+                        <img src="design/lacreme-mobile-1.webp" width="731" height="1300" loading="lazy" alt="La Crème Vision mobile home screen with a croissant and an Order Now button">
+                    </button>
+                    <button class="shot shot-phone" type="button" data-group="lacreme" data-caption="La Crème Vision, mobile: menu and ordering">
+                        <img src="design/lacreme-mobile-3.webp" width="731" height="1300" loading="lazy" alt="La Crème Vision mobile menu screen with Order Now and Add to Cart">
+                    </button>
+                </div>
+            </article>
+
+            <!-- Dalhousie Astronomy Society -->
+            <article class="case" id="astronomy">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">02</span>
+                        <h3 class="case-title">Dalhousie Astronomy Society</h3>
+                        <p class="case-kind">Student society website &middot; Designed and built</p>
+                        <ul class="tags">
+                            <li>Canva</li><li>React</li><li>JavaScript</li><li>CSS</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            A website for the Dalhousie Astronomy Society. I designed it first,
+                            then built it in React.
+                        </p>
+                        <ul class="case-points">
+                            <li><strong>The mood:</strong> a dark star-field background and a wide, futuristic display face, so the site feels like looking up at the night sky.</li>
+                            <li><strong>Structure:</strong> short sections that answer a new student's questions in order: what the society is, why to join, the Burke-Gaffney Observatory visits, and who runs it.</li>
+                            <li><strong>One action:</strong> a single "Join Us" button, repeated where a visitor is most likely to decide.</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" onclick="livePreview('https://tungng0b00.github.io/astronomy-website-react/#/')">LIVE PREVIEW</button>
+                            <button class="btn" onclick="viewCode('https://github.com/TUNGNG0B00/astronomy-website-react')">VIEW CODE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="astronomy" data-caption="Dalhousie Astronomy Society: welcome">
+                        <img src="design/astronomy-1.webp" width="1500" height="843" loading="lazy" alt="Dalhousie Astronomy Society welcome screen with a crescent moon and a Join Us button">
+                    </button>
+                    <button class="shot" type="button" data-group="astronomy" data-caption="Dalhousie Astronomy Society: about us">
+                        <img src="design/astronomy-2.webp" width="1500" height="843" loading="lazy" alt="About Us section beside an image of a ringed planet">
+                    </button>
+                    <button class="shot" type="button" data-group="astronomy" data-caption="Dalhousie Astronomy Society: why join">
+                        <img src="design/astronomy-3.webp" width="1500" height="843" loading="lazy" alt="Why Join Us section with a telescope photo">
+                    </button>
+                    <button class="shot" type="button" data-group="astronomy" data-caption="Dalhousie Astronomy Society: Burke-Gaffney Observatory">
+                        <img src="design/astronomy-5.webp" width="1500" height="843" loading="lazy" alt="Burke-Gaffney Observatory section with the observatory dome at night">
+                    </button>
+                </div>
+            </article>
+
+            <!-- Dalhousie Tutoring Services -->
+            <article class="case" id="tutoring">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">03</span>
+                        <h3 class="case-title">Dalhousie Tutoring Services</h3>
+                        <p class="case-kind">CSCI 2690 team project &middot; UI prototype &middot; My role: developer</p>
+                        <ul class="tags">
+                            <li>CSCI 2690</li><li>Team project</li><li>Canva</li><li>UI design</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            A team project for CSCI 2690 at Dalhousie: a prototype for a tutoring
+                            hub where students search by course code, compare tutors and book a
+                            session. I worked on the team as a developer.
+                        </p>
+                        <ul class="case-points">
+                            <li><strong>Search first:</strong> students think in course codes, so the course search sits in the header and has its own page.</li>
+                            <li><strong>Self-serve before booking:</strong> each course page puts available tutors next to resources like short videos and lab-writing guides.</li>
+                            <li><strong>Consistent tutor cards:</strong> photo, name, subject, short bio, then Book Appointment, in the same order everywhere.</li>
+                        </ul>
+                        <p><em>Tutor names and bios in the prototype are placeholder content.</em></p>
+                    </div>
+                </div>
+
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="tutoring" data-caption="Dalhousie Tutoring Services: landing page">
+                        <img src="design/tutoring-1.webp" width="1500" height="843" loading="lazy" alt="Yellow landing page reading Dalhousie Tutoring Services with Book a session and course search">
+                    </button>
+                    <button class="shot" type="button" data-group="tutoring" data-caption="Dalhousie Tutoring Services: types of support">
+                        <img src="design/tutoring-3.webp" width="1500" height="843" loading="lazy" alt="Three support options: one-on-one tutoring, workshops and independent study resources">
+                    </button>
+                    <button class="shot" type="button" data-group="tutoring" data-caption="Dalhousie Tutoring Services: search by course code">
+                        <img src="design/tutoring-4.webp" width="1500" height="843" loading="lazy" alt="Course code search with NESC 2570, CSCI 2690 and BIOL 1010">
+                    </button>
+                    <button class="shot" type="button" data-group="tutoring" data-caption="Dalhousie Tutoring Services: course page with tutors and resources">
+                        <img src="design/tutoring-7.webp" width="1500" height="843" loading="lazy" alt="Course page for NESC 2570 listing available tutors and helpful resources">
+                    </button>
+                </div>
+            </article>
+
+            <!-- The Alchemist's Art -->
+            <article class="case" id="alchemist">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">04</span>
+                        <h3 class="case-title">The Alchemist's Art</h3>
+                        <p class="case-kind">E-commerce storefront &middot; My own business</p>
+                        <ul class="tags">
+                            <li>Shopify</li><li>Etsy</li><li>Photoshop</li><li>SEO</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            The online store I started at 18, selling personalized art. I designed
+                            the storefront and every product, and handled each customer's order
+                            myself.
+                        </p>
+                        <ul class="case-points">
+                            <li><strong>Say it in one line:</strong> "Your names. Your masterpiece." explains the product before a visitor scrolls.</li>
+                            <li><strong>Trust:</strong> real customer reviews on the home page, since buyers were ordering a custom piece they hadn't seen yet.</li>
+                            <li><strong>One path to buy:</strong> "Create Your Art" sits in the main menu and under the product gallery.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="alchemist" data-caption="The Alchemist's Art: storefront home page">
+                        <img src="design/alchemist-1.webp" width="1326" height="628" loading="lazy" alt="Shopify storefront for The Alchemist's Art with the headline Your names. Your masterpiece.">
+                    </button>
+                    <button class="shot" type="button" data-group="alchemist" data-caption="The Alchemist's Art: product sections and customer reviews">
+                        <img src="design/alchemist-2.webp" width="1500" height="708" loading="lazy" alt="Store sections showing museum-quality paper, a product gallery and customer reviews">
+                    </button>
+                </div>
+            </article>
+
+            <!-- Portfolio concept -->
+            <article class="case" id="concept">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">05</span>
+                        <h3 class="case-title">Portfolio Concept</h3>
+                        <p class="case-kind">Personal site &middot; Early design, 2024</p>
+                        <ul class="tags">
+                            <li>Canva</li><li>Concept</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            My first design for this portfolio: a landscape hero with a date,
+                            time and weather panel, side navigation, and a carousel for my Odin
+                            Project work.
+                        </p>
+                        <ul class="case-points">
+                            <li><strong>What carried over:</strong> the mirrored name under the main heading, and the Odin projects carousel, are both on the site you're reading now.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="concept" data-caption="Portfolio concept: hero">
+                        <img src="design/portfolio-concept-1.webp" width="1500" height="937" loading="lazy" alt="Dark mountain landscape hero with the name Tung Ngo mirrored below it">
+                    </button>
+                    <button class="shot" type="button" data-group="concept" data-caption="Portfolio concept: Odin projects carousel">
+                        <img src="design/portfolio-concept-4.webp" width="1500" height="937" loading="lazy" alt="Odin projects carousel with a monitor mockup and View Code and Live Preview buttons">
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         GRAPHIC DESIGN
+         ============================================================ -->
+    <section class="section" id="graphic">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Print and social</span>
+            <h2 class="section-title">GRAPHIC DESIGN</h2>
+        </div>
+
+        <div class="cases">
+
+            <article class="case" id="name-art">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">06</span>
+                        <h3 class="case-title">Personalized Name Art</h3>
+                        <p class="case-kind">Print design &middot; The Alchemist's Art</p>
+                        <ul class="tags">
+                            <li>Photoshop</li><li>Illustration</li><li>Print</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            Prints I designed in Photoshop for my store's customers. Each piece is
+                            built around the meanings of a couple's names, so no two are the same.
+                            I revised every one with the customer until they were happy with it.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="name-art" data-caption="Personalized prints, shown framed">
+                        <img src="design/graphic-name-art-1.webp" width="1335" height="863" loading="lazy" alt="Six personalized art prints shown framed and held in hands">
+                    </button>
+                    <button class="shot" type="button" data-group="name-art" data-caption="Personalized prints: landscape series">
+                        <img src="design/graphic-name-art-2.webp" width="1400" height="577" loading="lazy" alt="Three landscape prints with animals in forest and mountain scenes">
+                    </button>
+                </div>
+            </article>
+
+            <article class="case" id="social">
+                <div class="case-head fade-effect">
+                    <div>
+                        <span class="project-index">07</span>
+                        <h3 class="case-title">Bakery Social Media</h3>
+                        <p class="case-kind">Instagram and Facebook &middot; With my sister</p>
+                        <ul class="tags">
+                            <li>Social media</li><li>Illustration</li><li>Promotions</li>
+                        </ul>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            Stories and posts I designed with my sister for her bakery: launch
+                            announcements, limited-time offers and product shots, each built to be
+                            read in the second it takes to tap past a story.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery gallery-2 fade-effect">
+                    <button class="shot" type="button" data-group="social" data-caption="Instagram stories: offer and launch day">
+                        <img src="design/graphic-social-1.webp" width="1114" height="930" loading="lazy" alt="Two Instagram stories: Last day to get 15% off, and Launching Day with a yes or no poll">
+                    </button>
+                    <button class="shot" type="button" data-group="social" data-caption="Instagram posts: product shots">
+                        <img src="design/graphic-social-2.webp" width="1400" height="652" loading="lazy" alt="Two product posts: a blueberry cheesecake and a cupcake with the text Holy Cheese">
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         OUTSIDE OF SCREENS
+         ============================================================ -->
+    <section class="section beyond" id="beyond">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Outside of screens</span>
+            <h2 class="section-title">PAINTING</h2>
+        </div>
+
+        <p class="fade-effect">
+            I also paint in oils, following Old Masters techniques: deciding where the light falls
+            and what the eye should land on first. It's the same question I ask when I lay out a page.
+        </p>
+
+        <div class="contact-links fade-effect">
+            <a class="contact-link" href="https://canva.link/wv9et4em5okme8f" target="_blank" rel="noopener">View my art portfolio</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+         ============================================================ -->
+    <section class="section contact" id="contact">
+        <div class="section-head fade-effect">
+            <span class="section-eyebrow">Say hello</span>
+            <h2 class="section-title">GET IN TOUCH</h2>
+        </div>
+
+        <p class="contact-intro fade-effect">
+            Open to software developer, front-end and product design roles.
+        </p>
+
+        <div class="contact-links fade-effect">
+            <a class="contact-link contact-link-primary" href="mailto:ngotung0804@gmail.com">Email</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/tung-ngo-72a63918a/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="contact-link" href="https://github.com/TUNGNG0B00" target="_blank" rel="noopener">GitHub</a>
+            <a class="contact-link" href="home.html">Back to home</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="mailto:ngotung0804@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/tung-ngo-72a63918a/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/TUNGNG0B00" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p>Tung Ngo &middot; Halifax, NS &middot; <a href="mailto:ngotung0804@gmail.com">ngotung0804@gmail.com</a></p>
+        <p class="footer-note">Built from scratch with HTML, CSS and JavaScript. No frameworks.</p>
+    </footer>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+        <span class="to-top-arrow"></span>
+    </button>
+
+    <!-- Full-size image viewer -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+        <button class="lightbox-btn lightbox-close" type="button" data-lb="close" aria-label="Close">&#10005;</button>
+        <button class="lightbox-btn lightbox-prev" type="button" data-lb="prev" aria-label="Previous image">&#10094;</button>
+        <figure>
+            <img id="lightboxImg" src="" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox-btn lightbox-next" type="button" data-lb="next" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="design.js"></script>
+
+</body>
+</html>

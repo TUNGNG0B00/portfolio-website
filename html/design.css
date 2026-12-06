@@ -1,0 +1,283 @@
+/* ============================================================
+   DESIGN PORTFOLIO PAGE
+   Loaded after style.css, so it reuses the same tokens
+   (--fg, --muted, --border, --accent ...) and day/night mode.
+   ============================================================ */
+
+/* Shorter sky header than the home page. */
+.hero.hero-compact {
+   height: 62vh;
+   min-height: 420px;
+}
+
+.hero-compact .mainhead { font-size: clamp(34px, 7vw, 80px); }
+
+
+/* --- Intro --- */
+
+.design-intro {
+   max-width: 720px;
+   margin: 0 auto;
+   text-align: center;
+   font-size: 15px;
+   line-height: 2;
+   color: var(--muted);
+}
+
+.design-jump {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 12px;
+   margin-top: 34px;
+}
+
+
+/* --- Case studies --- */
+
+.cases {
+   max-width: 1180px;
+   margin: 0 auto;
+}
+
+.case {
+   padding: 0 0 110px 0;
+   margin-bottom: 110px;
+   border-bottom: 1px solid var(--rule);
+}
+
+.case:last-child {
+   margin-bottom: 0;
+   padding-bottom: 0;
+   border-bottom: none;
+}
+
+.case-head {
+   display: grid;
+   grid-template-columns: 1fr 1.15fr;
+   gap: 60px;
+   align-items: start;
+   margin-bottom: 40px;
+}
+
+.case-title {
+   margin: 10px 0 14px 0;
+   font-size: clamp(24px, 3vw, 34px);
+   letter-spacing: 3px;
+}
+
+.case-kind {
+   margin: 0;
+   font-family: 'Montserrat', sans-serif;
+   font-size: 12px;
+   letter-spacing: 2px;
+   text-transform: uppercase;
+   color: var(--faint);
+}
+
+.case-body p {
+   margin: 0 0 16px 0;
+   font-size: 14.5px;
+   line-height: 2;
+   color: var(--muted);
+}
+
+.case-points {
+   margin: 6px 0 0 0;
+   padding-left: 18px;
+   font-size: 14px;
+   line-height: 1.9;
+   color: var(--muted);
+}
+
+.case-points li { margin-bottom: 6px; }
+
+.case-points strong { color: var(--fg); font-weight: 600; }
+
+
+/* --- Galleries --- */
+
+.gallery {
+   display: grid;
+   gap: 18px;
+   align-items: start;   /* cards hug their image instead of stretching */
+}
+
+.gallery-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery-2 { grid-template-columns: repeat(2, 1fr); }
+
+/* Phone screens: kept narrow so they don't tower over the page. */
+.gallery-phones {
+   grid-template-columns: repeat(2, 1fr);
+   max-width: 560px;
+   margin: 0 auto;
+}
+
+.gallery-sub {
+   display: block;
+   margin: 34px 0 14px 0;
+   font-family: 'Montserrat', sans-serif;
+   font-size: 11px;
+   font-weight: 700;
+   letter-spacing: 3px;
+   color: var(--faint);
+}
+
+.shot {
+   display: block;
+   width: 100%;
+   padding: 0;
+   border: 1px solid var(--border);
+   border-radius: 10px;
+   overflow: hidden;
+   background: var(--card);
+   cursor: zoom-in;
+   box-shadow: var(--shadow);
+   transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.shot:hover { transform: translateY(-5px); }
+
+.shot:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: 3px;
+}
+
+.shot img {
+   display: block;
+   width: 100%;
+   height: auto;
+}
+
+.shot-phone { border-radius: 18px; }
+
+.shot figcaption,
+.shot-caption {
+   display: block;
+   padding: 10px 14px;
+   font-family: 'Montserrat', sans-serif;
+   font-size: 11px;
+   letter-spacing: 1px;
+   text-align: left;
+   color: var(--muted);
+   border-top: 1px solid var(--rule);
+   background: var(--bg);
+}
+
+
+/* --- Outside of screens --- */
+
+.beyond {
+   background-color: var(--bg-alt);
+   text-align: center;
+}
+
+.beyond p {
+   max-width: 620px;
+   margin: 0 auto 34px auto;
+   font-size: 15px;
+   line-height: 2;
+   color: var(--muted);
+}
+
+
+/* --- Lightbox --- */
+
+.lightbox {
+   position: fixed;
+   inset: 0;
+   z-index: 200;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   padding: 60px 70px;
+   background: rgba(8, 10, 16, 0.92);
+}
+
+.lightbox.is-open { display: flex; }
+
+.lightbox figure {
+   margin: 0;
+   max-width: 100%;
+   max-height: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.lightbox img {
+   max-width: 100%;
+   max-height: calc(100vh - 150px);
+   border-radius: 8px;
+   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox figcaption {
+   margin-top: 16px;
+   font-family: 'Montserrat', sans-serif;
+   font-size: 12px;
+   letter-spacing: 1px;
+   color: rgba(255, 255, 255, 0.8);
+   text-align: center;
+}
+
+.lightbox-btn {
+   position: absolute;
+   width: 46px;
+   height: 46px;
+   border-radius: 50%;
+   border: 1px solid rgba(255, 255, 255, 0.35);
+   background: rgba(255, 255, 255, 0.08);
+   color: #ffffff;
+   font-size: 20px;
+   cursor: pointer;
+   transition: background-color 0.25s ease;
+}
+
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+.lightbox-btn:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 2px; }
+
+.lightbox-close { top: 18px; right: 18px; }
+.lightbox-prev  { left: 14px; top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 14px; top: 50%; transform: translateY(-50%); }
+
+body.lightbox-open { overflow: hidden !important; }
+
+
+/* --- Responsive --- */
+
+@media (max-width: 900px) {
+
+   .case-head {
+      grid-template-columns: 1fr;
+      gap: 18px;
+   }
+
+   .case { padding-bottom: 80px; margin-bottom: 80px; }
+
+   .gallery-3 { grid-template-columns: 1fr 1fr; }
+
+   .lightbox { padding: 60px 14px; }
+
+   .lightbox-prev,
+   .lightbox-next { top: auto; bottom: 14px; transform: none; }
+}
+
+@media (max-width: 560px) {
+
+   .gallery-3,
+   .gallery-2 { grid-template-columns: 1fr; }
+
+   .gallery-phones { max-width: 300px; }
+
+   .shot-phone {
+      max-width: 260px;
+      margin: 0 auto;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .shot,
+   .shot:hover { transition: none; transform: none; }
+}
