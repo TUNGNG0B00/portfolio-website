@@ -25,6 +25,15 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="canonical" href="https://tungng0b00.github.io/portfolio-website/">
+    <!-- The greeting intro plays once per visit: skip it before first paint
+         when the visitor has already seen it or comes from another page. -->
+    <script>
+        try {
+            if (sessionStorage.getItem('introSeen')) {
+                document.documentElement.classList.add('intro-seen');
+            }
+        } catch (e) { /* storage unavailable: play the intro */ }
+    </script>
     <!-- Title -->
     <title>Tung Ngo - Software Developer</title>
 
@@ -179,7 +188,7 @@
             </div>
 
             <div class="about-portrait fade-effect">
-                <img src="image-of-me.webp" width="680" height="962" alt="Portrait of Tung Ngo">
+                <img src="image-of-me.webp" width="680" height="962" alt="Portrait of Tung Ngo" loading="lazy" decoding="async">
             </div>
         </div>
 
@@ -303,18 +312,37 @@
         <div class="timeline">
 
             <article class="timeline-item fade-effect">
+                <div class="timeline-when">Sept 2026 - Present</div>
+                <div class="timeline-body">
+                    <h3 class="timeline-role">Team Lead (CEO) <span class="timeline-type">client project</span></h3>
+                    <p class="timeline-org">Armdale Yacht Club Website <span class="timeline-place">Halifax, NS</span></p>
+                    <ul class="timeline-points">
+                        <li>Lead a five-person student team alongside our CTO on a website audit and redesign for the Armdale Yacht Club.</li>
+                        <li>Main point of contact for the club's Commodore and representative; proposed and set up a meeting with a senior UX consultant that moved the project forward.</li>
+                        <li>Worked on the site analysis and redesign: testing pages against user stories and WCAG, and redesign concepts for dining, events and external registration flows.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>Leadership</li><li>Client communication</li><li>UX audit</li><li>WCAG</li><li>Figma</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a class="btn" href="design.html#ayc">SEE THE CASE STUDY</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="timeline-item fade-effect">
                 <div class="timeline-when">Jan 2026 - Aug 2026</div>
                 <div class="timeline-body">
                     <h3 class="timeline-role">Software Developer <span class="timeline-type">full-time co-op</span></h3>
                     <p class="timeline-org">Magnet Forensics <span class="timeline-place">Halifax, NS</span></p>
                     <ul class="timeline-points">
-                        <li>Developed and maintained C#/.NET features for Magnet Axiom, a digital forensics platform, delivering against Jira-tracked tickets across an 8-month placement.</li>
-                        <li>Collaborated in an Agile team, participating in code reviews, sprint planning and daily standups to ship production features.</li>
-                        <li>Debugged and resolved issues across the codebase, improving product reliability and maintainability.</li>
-                        <li>Wrote and maintained automated tests to validate functionality and prevent regressions.</li>
+                        <li>Owned Artifact Post Processing for Magnet Axiom (C#/.NET) from requirements through release, letting investigators re-process existing evidence in roughly half the time of a full re-scan; recognized by the Product Manager.</li>
+                        <li>Diagnosed an intermittent race condition by building a simulation that reproduced it consistently, traced it through the logs to a SQL repository, and fixed it with my senior developer by queuing the work as sequential jobs.</li>
+                        <li>Implemented legacy scan support in Magnet One SSO while keeping backward compatibility; worked with QA, product and design to catch 4+ defects before release, and wrote the handoff documentation.</li>
+                        <li>Built an AI-assisted testing workflow with Claude Code for reviewing changes before code review or release, and presented it to my Engine team.</li>
                     </ul>
                     <ul class="tags">
-                        <li>C#</li><li>.NET</li><li>Agile</li><li>Jira</li><li>Automated testing</li>
+                        <li>C#</li><li>.NET</li><li>SQL</li><li>Agile</li><li>Jira</li><li>Claude Code</li>
                     </ul>
                 </div>
             </article>
@@ -402,7 +430,7 @@
             <article class="project fade-effect">
                 <div class="project-media">
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/ocean-tracking-network.mp4" poster="posters/ocean-tracking-network.jpg" preload="none" loop muted playsinline></video>
                     </div>
                 </div>
@@ -430,7 +458,7 @@
             <article class="project fade-effect">
                 <div class="project-media">
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/lacreme-video.mp4" poster="posters/lacreme-video.jpg" preload="none" loop muted playsinline></video>
                     </div>
                 </div>
@@ -455,7 +483,7 @@
             <article class="project fade-effect">
                 <div class="project-media">
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/astronomy-video-website.mp4" poster="posters/astronomy-video-website.jpg" preload="none" loop muted playsinline></video>
                     </div>
                 </div>
@@ -480,7 +508,7 @@
             <article class="project fade-effect">
                 <div class="project-media">
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/zoom-clone-video.mp4" poster="posters/zoom-clone-video.jpg" preload="none" loop muted playsinline></video>
                     </div>
                 </div>
@@ -531,7 +559,7 @@
                     <h3 class="slide-title">Sign Up Form</h3>
                     <p class="slide-desc">Form validation and responsive layout practice in vanilla JavaScript.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-1.mp4" poster="posters/project-1.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -544,7 +572,7 @@
                     <h3 class="slide-title">Dashboard</h3>
                     <p class="slide-desc">An admin layout built with CSS Grid, no framework involved.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-2.mp4" poster="posters/project-2.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -557,7 +585,7 @@
                     <h3 class="slide-title">Rock Paper Scissors</h3>
                     <p class="slide-desc">Game loop, score state and DOM updates in plain JavaScript.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-3.mp4" poster="posters/project-3.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -570,7 +598,7 @@
                     <h3 class="slide-title">Etch-A-Sketch</h3>
                     <p class="slide-desc">A resizable pixel grid with colour, rainbow and eraser modes.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-4.mp4" poster="posters/project-4.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -583,7 +611,7 @@
                     <h3 class="slide-title">Calculator</h3>
                     <p class="slide-desc">Chained operations and keyboard input, including the awkward edge cases.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-5.mp4" poster="posters/project-5.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -596,7 +624,7 @@
                     <h3 class="slide-title">Library</h3>
                     <p class="slide-desc">Object constructors and browser persistence for a reading list.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-6.mp4" poster="posters/project-6.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -609,7 +637,7 @@
                     <h3 class="slide-title">Restaurant Page</h3>
                     <p class="slide-desc">A tabbed single-page site assembled from ES modules with Webpack.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-7.mp4" poster="posters/project-7.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -622,7 +650,7 @@
                     <h3 class="slide-title">Tic Tac Toe</h3>
                     <p class="slide-desc">Module-pattern game state with win and draw detection.</p>
                     <div class="screen">
-                        <img class="screen-frame" src="monitor.png" alt="">
+                        <img class="screen-frame" src="monitor.png" alt="" loading="lazy" decoding="async">
                         <video class="screen-video" data-src="projects-videos/project-8.mp4" poster="posters/project-8.jpg" preload="none" loop muted playsinline></video>
                     </div>
                     <div class="project-actions">
@@ -656,7 +684,7 @@
         </div>
 
         <p class="contact-intro fade-effect">
-            Graduating December 2026 and open to software developer roles and co-op placements.
+            Wrapping up my degree in December 2026 and open to full-time software developer roles.
         </p>
 
         <div class="contact-links fade-effect">

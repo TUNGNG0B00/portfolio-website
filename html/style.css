@@ -124,6 +124,25 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
    transition: opacity 0.4s ease;
 }
 
+/* Already greeted this visit (set in home.html's <head>): no intro,
+   no scroll lock, so returning visitors land straight on the page. */
+html.intro-seen .loading-screen { display: none; }
+html.intro-seen body { overflow: auto; }
+
+
+/* ============================================================
+   PAGE-TO-PAGE TRANSITION
+   Home and Design cross-fade instead of cutting, and the nav bar
+   holds still between them. Browsers without cross-document view
+   transitions simply load the page as before.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+   @view-transition { navigation: auto; }
+}
+
+.nav { view-transition-name: site-nav; }
+
 
 /* ============================================================
    HERO - the sky is drawn entirely in CSS, no image files

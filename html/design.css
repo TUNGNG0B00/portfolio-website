@@ -12,6 +12,14 @@
 
 .hero-compact .mainhead { font-size: clamp(34px, 7vw, 80px); }
 
+/* In-page links (nav Contact, the jump links) glide like the home
+   page's nav does. style.css turns this off for reduced motion. */
+html { scroll-behavior: smooth; }
+
+/* Case studies are link targets too (home's "See the case study" goes
+   to #ayc), so they clear the fixed nav like .section does. */
+.case { scroll-margin-top: 76px; }
+
 
 /* --- Intro --- */
 

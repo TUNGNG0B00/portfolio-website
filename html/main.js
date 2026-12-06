@@ -51,10 +51,22 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Once per visit: any page of the site counts, so coming back to
+    // home from the design page (or with Back) skips the greeting.
+    let seen = false;
+    try {
+        seen = !!sessionStorage.getItem('introSeen');
+        sessionStorage.setItem('introSeen', '1');
+    } catch (e) { /* storage unavailable */ }
+
+    if (seen && loadingScreen && loadingScreen.parentNode) {
+        loadingScreen.parentNode.removeChild(loadingScreen);
+    }
+
     // Safety net: never trap the visitor on the loading screen.
     setTimeout(unlockPage, 6000);
 
-    if (!greetingDiv || !loadingScreen) {
+    if (seen || !greetingDiv || !loadingScreen) {
         unlockPage();
         return;
     }
@@ -406,6 +418,17 @@ function initNav() {
             const open = navMenuEl.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             updateScrollUI();
+        });
+    }
+
+    // Any menu choice closes the mobile menu, including plain links
+    // such as the design page's own Contact section.
+    if (navMenuEl) {
+        navMenuEl.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                closeMenu();
+                updateScrollUI();
+            });
         });
     }
 
