@@ -525,6 +525,254 @@ function initBackToTop() {
 }
 
 
+/* ---------- Language greetings ----------
+   Hovering (or focusing) a language shows what it looks like: its
+   greeting types out under the flags and a few of its letters float
+   up from the flag. The greeting is also spoken in the visitor's
+   device voice (Web Speech API): a click or tap always speaks, and
+   hovering speaks only while the site's sound is on. A language with
+   no voice on this device stays quiet instead of being mispronounced. */
+
+const LANGUAGE_GLYPHS = {
+    en: ['A', 'b', 'C', 'e', 'G', 'k', 'Q', 'r', 'W', 'y'],
+    vi: ['ă', 'â', 'đ', 'ê', 'ô', 'ơ', 'ư', 'ừ', 'ữ', 'ặ', 'ế', 'ộ'],
+    ru: ['Ж', 'Я', 'Щ', 'Ы', 'Ю', 'Ф', 'Д', 'Л', 'ё', 'и', 'б', 'ц']
+};
+
+function initLanguageVoices() {
+    const row = document.querySelector('.language-row');
+    const figures = row ? row.querySelectorAll('figure[data-say]') : [];
+    if (!figures.length) return;
+
+    const synth = window.speechSynthesis;
+    const canSpeak = !!synth && typeof SpeechSynthesisUtterance === 'function';
+
+    // The line under the flags where the greeting types out.
+    const line = document.createElement('p');
+    line.className = 'language-say';
+    line.setAttribute('aria-hidden', 'true');
+    row.insertAdjacentElement('afterend', line);
+
+    let lineFor = null;        // the figure whose greeting is on the line
+    let pointerOn = null;      // the figure under the mouse, if any
+    let typeTimer = null;
+    let hideTimer = null;
+
+    function showLine(figure) {
+        clearTimeout(hideTimer);
+        if (lineFor === figure && line.classList.contains('is-shown')) return;
+        clearInterval(typeTimer);
+        lineFor = figure;
+        line.lang = figure.dataset.lang;
+        line.classList.add('is-shown');
+
+        const chars = Array.from(figure.dataset.say);
+        if (prefersReducedMotion) {
+            line.textContent = chars.join('');
+            return;
+        }
+        let shown = 0;
+        line.textContent = '';
+        line.classList.add('is-typing');
+        typeTimer = setInterval(function () {
+            shown += 1;
+            line.textContent = chars.slice(0, shown).join('');
+            if (shown >= chars.length) {
+                clearInterval(typeTimer);
+                line.classList.remove('is-typing');
+            }
+        }, 28);
+    }
+
+    // Fade the line out a little after the visitor moves on, but not
+    // while the mouse is still on a flag or the greeting is being spoken.
+    function hideLineSoon(ms) {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+            if (pointerOn || current) return;
+            clearInterval(typeTimer);
+            line.classList.remove('is-shown', 'is-typing');
+            lineFor = null;
+        }, ms);
+    }
+
+    function shuffled(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const swap = copy[i]; copy[i] = copy[j]; copy[j] = swap;
+        }
+        return copy;
+    }
+
+    // A handful of the language's letters drift up out of the flag.
+    function floatGlyphs(figure) {
+        if (prefersReducedMotion) return;
+        const now = Date.now();
+        if (now - (Number(figure.dataset.glyphsAt) || 0) < 900) return;
+        figure.dataset.glyphsAt = String(now);
+
+        const set = LANGUAGE_GLYPHS[figure.dataset.lang.split('-')[0]] || [];
+        shuffled(set).slice(0, 6).forEach(function (ch, i) {
+            const glyph = document.createElement('span');
+            glyph.className = 'lang-glyph';
+            glyph.lang = figure.dataset.lang;
+            glyph.textContent = ch;
+            glyph.setAttribute('aria-hidden', 'true');
+            glyph.style.setProperty('--x', Math.round(Math.random() * 76 - 38) + 'px');
+            glyph.style.setProperty('--rise', Math.round(48 + Math.random() * 30) + 'px');
+            glyph.style.setProperty('--tilt', Math.round(Math.random() * 30 - 15) + 'deg');
+            glyph.style.fontSize = Math.round(13 + Math.random() * 7) + 'px';
+            glyph.style.animationDelay = Math.round(i * 90 + Math.random() * 80) + 'ms';
+            glyph.addEventListener('animationend', function () { glyph.remove(); });
+            figure.appendChild(glyph);
+        });
+    }
+
+    function reveal(figure) {
+        showLine(figure);
+        floatGlyphs(figure);
+    }
+
+    /* Speech */
+
+    let voices = [];
+    function loadVoices() { voices = synth.getVoices(); }
+    if (canSpeak) {
+        loadVoices();
+        if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+    }
+
+    function tagOf(voice) { return (voice.lang || '').replace('_', '-').toLowerCase(); }
+
+    // macOS lists novelty voices under en-US; never pick those.
+    const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+
+    // Browsers don't say which voices are male, so go by name: younger-
+    // sounding male voices first (Edge/Windows, then Apple, then Google).
+    const MALE_VOICES = {
+        en: ['andrew', 'brian', 'christopher', 'eric', 'guy', 'roger', 'steffan',
+             'reed', 'eddy', 'evan', 'nathan', 'aaron', 'tom', 'alex',
+             'uk english male', 'rocko', 'daniel', 'rishi', 'mark', 'david'],
+        ru: ['dmitry', 'yuri', 'pavel'],
+        vi: ['namminh', 'an']
+    };
+
+    function maleRank(voice, lang) {
+        const names = MALE_VOICES[lang] || [];
+        for (let i = 0; i < names.length; i++) {
+            if (new RegExp('\\b' + names[i] + '\\b', 'i').test(voice.name)) return i;
+        }
+        return -1;
+    }
+
+    // A male voice for the language if the device has one (the exact
+    // region, e.g. en-US, winning a tie); otherwise its best native voice.
+    function pickVoice(tag) {
+        const want = tag.toLowerCase();
+        const lang = want.split('-')[0];
+        const sameLang = voices.filter(function (v) {
+            return !NOVELTY.test(v.name) && tagOf(v).split('-')[0] === lang;
+        });
+
+        let best = null;
+        let bestScore = Infinity;
+        sameLang.forEach(function (v) {
+            const rank = maleRank(v, lang);
+            if (rank < 0) return;
+            const score = rank * 2 + (tagOf(v) === want ? 0 : 1);
+            if (score < bestScore) { best = v; bestScore = score; }
+        });
+        if (best) return best;
+
+        const exact = sameLang.filter(function (v) { return tagOf(v) === want; });
+        const pool = exact.length ? exact : sameLang;
+        return pool.find(function (v) { return v.default; }) || pool[0] || null;
+    }
+
+    function soundIsOn() {
+        const button = document.getElementById('soundToggle');
+        return !!button && button.getAttribute('aria-pressed') === 'true' &&
+               !button.classList.contains('is-waiting');
+    }
+
+    // Browsers only allow speech after the visitor has interacted with the page.
+    function pageActivated() {
+        return !navigator.userActivation || navigator.userActivation.hasBeenActive;
+    }
+
+    let current = null;
+
+    function say(figure) {
+        if (!canSpeak) return;
+        const tag = figure.dataset.lang;
+        const voice = pickVoice(tag);
+        if (!voice && voices.length) return;
+
+        synth.cancel();
+        figures.forEach(function (f) { f.classList.remove('is-speaking'); });
+
+        const utterance = new SpeechSynthesisUtterance(figure.dataset.say);
+        utterance.lang = tag;
+        if (voice) {
+            utterance.voice = voice;
+            // A touch higher on male voices, for a younger, tenor sound.
+            if (maleRank(voice, tag.split('-')[0]) >= 0) utterance.pitch = 1.06;
+        }
+
+        const done = function () {
+            if (current !== utterance) return;
+            current = null;
+            figure.classList.remove('is-speaking');
+            hideLineSoon(1800);
+        };
+        utterance.onend = done;
+        utterance.onerror = done;
+
+        current = utterance;
+        figure.classList.add('is-speaking');
+        synth.speak(utterance);
+    }
+
+    figures.forEach(function (figure) {
+        const name = figure.querySelector('figcaption').textContent.trim();
+        figure.setAttribute('role', 'button');
+        figure.setAttribute('tabindex', '0');
+        figure.setAttribute('aria-label', 'Hear a greeting in ' + name);
+
+        let hoverTimer = null;
+
+        figure.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            pointerOn = figure;
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(function () {          // skip quick fly-bys
+                reveal(figure);
+                if (soundIsOn() && pageActivated()) say(figure);
+            }, 140);
+        });
+        figure.addEventListener('pointerleave', function () {
+            clearTimeout(hoverTimer);
+            if (pointerOn === figure) pointerOn = null;
+            hideLineSoon(2400);
+        });
+
+        figure.addEventListener('click', function () {
+            clearTimeout(hoverTimer);
+            reveal(figure);
+            say(figure);
+        });
+        figure.addEventListener('focus', function () { reveal(figure); });
+        figure.addEventListener('blur', function () { hideLineSoon(2400); });
+        figure.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            say(figure);
+        });
+    });
+}
+
+
 /* ---------- Boot ---------- */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -546,6 +794,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initSlideKeys();
     initSlideSwipe();
     initBackToTop();
+    initLanguageVoices();
     showSlides(slideIndex);
     updateScrollUI();
 });
