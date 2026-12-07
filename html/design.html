@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Design portfolio of Tung Ngo, a software developer in Halifax, NS: website and UI designs, some built in code, plus graphic design for e-commerce and social media.">
     <meta name="author" content="Tung Ngo">
-    <meta name="theme-color" content="#0b1026">
+    <meta name="theme-color" content="#f4ecdc">
 
     <!-- Link preview -->
     <meta property="og:title" content="Design Portfolio - Tung Ngo">
@@ -20,14 +20,25 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://tungng0b00.github.io/portfolio-website/html/og-image.jpg">
 
+    <!-- Fonts: the art wing's display and book faces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="design.css">
+    <link rel="preload" as="image" href="art/fresco.webp">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="canonical" href="https://tungng0b00.github.io/portfolio-website/html/design.html">
     <title>Design Portfolio - Tung Ngo</title>
 </head>
 
-<body>
+<body class="wing-art" data-sound="classical">
+    <!-- Apply a saved night theme before first paint, so the page never flashes the day palette. -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'night') document.body.classList.add('night-mode');
+        } catch (e) { /* storage unavailable */ }
+    </script>
 
     <a class="skip-link" href="#intro">Skip to content</a>
 
@@ -57,6 +68,14 @@
         </ul>
 
         <div class="switch-container">
+            <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+                    <path class="wave w1" d="M15 9.2a4 4 0 0 1 0 5.6"/>
+                    <path class="wave w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/>
+                    <path class="mute" d="M15.5 9.5l5 5m0-5l-5 5"/>
+                </svg>
+            </button>
             <img class="icon-day-night" src="dayicon.png" alt="">
             <label class="switch">
                 <input type="checkbox" onchange="switchMode(this)" aria-label="Toggle day and night mode">
@@ -66,22 +85,22 @@
     </nav>
 
     <!-- ============================================================
-         HERO - the same CSS sky as the home page, shorter
+         HERO - a Baroque ceiling fresco by day; Van Gogh's The Starry
+         Night after dark
          ============================================================ -->
     <header class="hero hero-compact" id="top">
 
-        <div class="sky" aria-hidden="true">
-            <div class="sky-layer sky-day"></div>
-            <div class="sky-layer sky-night"></div>
-            <div class="sun"></div>
-            <div class="moon"></div>
-            <div class="stars stars-a"></div>
-            <div class="stars stars-b"></div>
-            <div class="stars stars-c"></div>
-            <div class="clouds clouds-1"></div>
-            <div class="clouds clouds-2"></div>
-            <div class="horizon"></div>
+        <div class="art-backdrop" aria-hidden="true">
+            <img class="art-fresco" src="art/fresco.webp" width="1419" height="992" alt="" decoding="async" fetchpriority="high">
+            <img class="art-starry" data-src="art/starry-night.jpg" width="1600" height="1297" alt="" decoding="async">
+            <div class="art-veil"></div>
+            <div class="art-halo"></div>
         </div>
+        <div class="art-frame" aria-hidden="true"></div>
+        <p class="hero-credit">
+            <span class="credit-day">Ceiling fresco (detail), unknown artist</span>
+            <span class="credit-night">Vincent van Gogh, <em>The Starry Night</em>, 1889</span>
+        </p>
 
         <div class="hero-content">
             <p class="subhead" data-reflect-sub="TUNG NGO">TUNG NGO</p>
@@ -94,6 +113,19 @@
          INTRO
          ============================================================ -->
     <section class="section" id="intro">
+      <div class="intro-grid">
+        <figure class="painting fade-effect">
+            <div class="frame">
+                <img src="art/minerva.webp" width="854" height="1132" loading="lazy" decoding="async" alt="Photoshop artwork: a goddess of war in a plumed helmet, seated on a cloud with a spear, a diamond tear on her cheek">
+            </div>
+            <figcaption class="placard">
+                <span class="placard-title">Goddess of War, Crying Diamond</span>
+                <span class="placard-note">My Photoshop design for Kim and Mars, from my store <a href="#name-art">The Alchemist's Art</a></span>
+                <span class="placard-meta">After a painting by an unknown artist</span>
+            </figcaption>
+        </figure>
+
+        <div class="intro-copy">
         <div class="section-head fade-effect">
             <span class="section-eyebrow">A developer who designs</span>
             <h2 class="section-title">DESIGN PORTFOLIO</h2>
@@ -110,6 +142,8 @@
             <a class="contact-link" href="#graphic">Graphic design</a>
             <a class="contact-link" href="home.html#portfolio">Code projects</a>
         </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -396,6 +430,19 @@
         </div>
     </section>
 
+    <!-- Interlude: a landscape hung between the two galleries -->
+    <figure class="art-interlude">
+        <div class="frame">
+            <div class="interlude-window">
+                <img src="art/landscape.webp" width="871" height="679" loading="lazy" decoding="async" alt="Landscape painting of shepherds and sheep in a valley under gathering storm clouds">
+            </div>
+        </div>
+        <figcaption class="placard">
+            <span class="placard-title">Landscape with an Oncoming Rainstorm</span>
+            <span class="placard-meta">Barend Cornelis Koekkoek, c. 1825&ndash;1829</span>
+        </figcaption>
+    </figure>
+
     <!-- ============================================================
          GRAPHIC DESIGN
          ============================================================ -->
@@ -472,6 +519,10 @@
          OUTSIDE OF SCREENS
          ============================================================ -->
     <section class="section beyond" id="beyond">
+        <div class="beyond-art" aria-hidden="true">
+            <img src="art/still-life-fruit.webp" width="1124" height="753" alt="" loading="lazy" decoding="async">
+        </div>
+
         <div class="section-head fade-effect">
             <span class="section-eyebrow">Outside of screens</span>
             <h2 class="section-title">PAINTING</h2>
@@ -485,6 +536,8 @@
         <div class="contact-links fade-effect">
             <a class="contact-link" href="https://canva.link/wv9et4em5okme8f" target="_blank" rel="noopener">View my art portfolio</a>
         </div>
+
+        <p class="beyond-plate">Background: Henri Fantin-Latour, <em>still life with fruit</em></p>
     </section>
 
     <!-- ============================================================
@@ -506,6 +559,14 @@
             <a class="contact-link" href="https://github.com/TUNGNG0B00" target="_blank" rel="noopener">GitHub</a>
             <a class="contact-link" href="home.html">Back to home</a>
         </div>
+
+        <figure class="contact-still fade-effect">
+            <img src="art/still-life-cutout.webp" width="1686" height="1200" loading="lazy" decoding="async" alt="Still life of a green roemer glass, a herring on a pewter plate, a peeled lemon and a pocket watch">
+            <figcaption class="placard">
+                <span class="placard-title">Still life with a roemer</span>
+                <span class="placard-meta">Unknown artist</span>
+            </figcaption>
+        </figure>
     </section>
 
     <footer>
@@ -516,6 +577,14 @@
         </div>
         <p>Tung Ngo &middot; Halifax, NS &middot; <a href="mailto:ngotung0804@gmail.com">ngotung0804@gmail.com</a></p>
         <p class="footer-note">Built from scratch with HTML, CSS and JavaScript. No frameworks.</p>
+        <p class="art-credits">
+            Music: Luigi Boccherini, Minuet, played by the Florentine Quartet (Victor, 1915; Library of Congress National Jukebox, public domain);
+            Fr&eacute;d&eacute;ric Chopin, Nocturne in E-flat major, Op. 9 No. 2, played by Frank L&eacute;vy (Musopen, public domain).
+            Art: Vincent van Gogh, <em>The Starry Night</em> (1889); ceiling fresco, unknown artist;
+            Barend Cornelis Koekkoek, <em>Landscape with an Oncoming Rainstorm</em> (c. 1825&ndash;1829);
+            Henri Fantin-Latour, still life with fruit; still life with a roemer, unknown artist.
+            <em>Goddess of War, Crying Diamond</em> is my Photoshop design for Kim and Mars, from my store The Alchemist's Art, after a painting by an unknown artist.
+        </p>
     </footer>
 
     <button class="to-top" id="toTop" type="button" aria-label="Back to top">
@@ -535,6 +604,7 @@
 
     <script src="main.js"></script>
     <script src="design.js"></script>
+    <script src="sound.js"></script>
 
 </body>
 </html>

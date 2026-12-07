@@ -1,0 +1,613 @@
+/* ============================================================
+   DEV WING - home.html
+   Loaded after style.css. Recolours the shared layout as a
+   terminal / HUD: a pale blueprint by day, a dark console with
+   cyan and lime light by night. The hero is falling code
+   (coderain.js) under a three.js hologram (hologram.js).
+   ============================================================ */
+
+body.wing-dev {
+   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+   --fg: #0b1620;
+   --muted: rgba(11, 22, 32, 0.70);
+   --faint: rgba(11, 22, 32, 0.54);
+   --bg: #eef3f6;
+   --bg-alt: #e4ecf1;
+   --card: rgba(10, 111, 125, 0.045);
+   --border: rgba(11, 22, 32, 0.16);
+   --rule: rgba(11, 22, 32, 0.10);
+   --accent: #0a6f7d;
+   --accent-2: #4f6b00;
+   --glow: transparent;
+   --grid-line: rgba(10, 111, 125, 0.075);
+   --shadow: 0 18px 50px rgba(11, 22, 32, 0.10);
+
+   --hero-fg: #0b1620;
+   --hero-muted: rgba(11, 22, 32, 0.74);
+   --hero-shadow: rgba(238, 243, 246, 0.95);
+   --hero-reflect: rgba(11, 22, 32, 0.26);
+   --hero-ui: rgba(11, 22, 32, 0.06);
+   --hero-ui-border: rgba(11, 22, 32, 0.30);
+
+   --rain-head: rgba(10, 111, 125, 0.55);
+   --rain-trail: rgba(10, 111, 125, 0.16);
+   --rain-fade: rgba(238, 243, 246, 0.16);
+   --floor-line: rgba(10, 111, 125, 0.22);
+}
+
+body.wing-dev.night-mode {
+   --fg: #e6f1ff;
+   --muted: rgba(230, 241, 255, 0.68);
+   --faint: rgba(230, 241, 255, 0.48);
+   --bg: #05080d;
+   --bg-alt: #08101a;
+   --card: rgba(124, 245, 255, 0.04);
+   --border: rgba(124, 245, 255, 0.18);
+   --rule: rgba(124, 245, 255, 0.10);
+   --accent: #7cf5ff;
+   --accent-2: #c6f432;
+   --glow: rgba(124, 245, 255, 0.45);
+   --grid-line: rgba(124, 245, 255, 0.05);
+   --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+   --hero-fg: #e6f1ff;
+   --hero-muted: rgba(230, 241, 255, 0.76);
+   --hero-shadow: rgba(124, 245, 255, 0.38);
+   --hero-reflect: rgba(124, 245, 255, 0.30);
+   --hero-ui: rgba(124, 245, 255, 0.08);
+   --hero-ui-border: rgba(124, 245, 255, 0.40);
+
+   --rain-head: rgba(214, 255, 160, 0.90);
+   --rain-trail: rgba(140, 220, 90, 0.30);
+   --rain-fade: rgba(5, 8, 13, 0.16);
+   --floor-line: rgba(124, 245, 255, 0.30);
+}
+
+.wing-dev ::selection {
+   background: var(--accent);
+   color: var(--bg);
+}
+
+
+/* ============================================================
+   LOADER - a terminal prompt typing each greeting
+   ============================================================ */
+
+.wing-dev .loading-screen {
+   background-color: #05080d;
+   color: #e6f1ff;
+   font-family: var(--mono);
+   font-size: clamp(30px, 6.5vw, 60px);
+   font-weight: 500;
+   letter-spacing: 1px;
+}
+
+/* Faint scanlines over the whole screen. */
+.wing-dev .loading-screen::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: repeating-linear-gradient(to bottom, rgba(124, 245, 255, 0.035) 0 1px, transparent 1px 4px);
+   pointer-events: none;
+}
+
+.terminal-line {
+   display: flex;
+   align-items: center;
+   gap: 0.4em;
+   padding: 0 24px;
+}
+
+.terminal-line .prompt {
+   color: #c6f432;
+   text-shadow: 0 0 18px rgba(198, 244, 50, 0.55);
+}
+
+.wing-dev .greeting-text {
+   text-shadow: 0 0 22px rgba(124, 245, 255, 0.35);
+   min-height: 1.2em;
+}
+
+.terminal-line .caret {
+   display: inline-block;
+   width: 0.55em;
+   height: 1.05em;
+   margin-left: -0.25em;
+   background: #7cf5ff;
+   box-shadow: 0 0 14px rgba(124, 245, 255, 0.7);
+   animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+   50% { opacity: 0; }
+}
+
+
+/* ============================================================
+   HERO - code rain, a floor grid, and the hologram
+   ============================================================ */
+
+.wing-dev .hero {
+   background-color: var(--bg);
+   justify-content: flex-end;
+   padding-bottom: clamp(70px, 13vh, 130px);
+}
+
+.dev-backdrop {
+   position: absolute;
+   inset: 0;
+   z-index: 0;
+   overflow: hidden;
+   pointer-events: none;
+}
+
+.code-rain {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   display: block;
+}
+
+/* A receding grid floor under the projector. */
+.dev-floor {
+   position: absolute;
+   left: -40%;
+   right: -40%;
+   bottom: -6%;
+   height: 48%;
+   background-image:
+      linear-gradient(var(--floor-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--floor-line) 1px, transparent 1px);
+   background-size: 58px 58px;
+   background-position: center bottom;
+   transform: perspective(380px) rotateX(64deg);
+   transform-origin: 50% 100%;
+   -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 80%);
+   mask-image: linear-gradient(to top, #000 8%, transparent 80%);
+   opacity: 0.55;
+   animation: floor-run 5s linear infinite;
+}
+
+@keyframes floor-run {
+   to { background-position: center calc(100% + 58px); }
+}
+
+/* Clears a quiet patch behind the name and fades the hero into the page. */
+.dev-vignette {
+   position: absolute;
+   inset: 0;
+   background:
+      radial-gradient(ellipse 44% 24% at 50% 74%, color-mix(in srgb, var(--bg) 82%, transparent) 0%, transparent 100%),
+      radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, color-mix(in srgb, var(--bg) 85%, transparent) 100%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--bg) 92%, transparent) 0, transparent 17%, transparent 82%, var(--bg) 100%);
+}
+
+/* --- The hologram's stage --- */
+
+.holo-stage {
+   position: relative;
+   z-index: 1;
+   width: min(620px, 94vw);
+   height: clamp(230px, 46vh, 470px);
+   margin-bottom: clamp(6px, 2vh, 22px);
+   pointer-events: none;
+}
+
+.holo-canvas {
+   position: absolute;
+   inset: 0;
+   width: 100% !important;
+   height: 100% !important;
+   display: block;
+   opacity: 0;
+   transition: opacity 1.2s ease;
+}
+
+.holo-stage.is-live .holo-canvas { opacity: 1; }
+
+/* Drawn in CSS so there is something there before (or without) WebGL. */
+.holo-fallback {
+   position: absolute;
+   left: 50%;
+   top: 46%;
+   width: min(52%, 300px);
+   aspect-ratio: 1;
+   transform: translate(-50%, -50%);
+   border-radius: 50%;
+   border: 1px solid var(--accent);
+   opacity: 0.45;
+   background:
+      radial-gradient(circle, transparent 58%, color-mix(in srgb, var(--accent) 14%, transparent) 100%);
+   box-shadow: 0 0 40px var(--glow), inset 0 0 40px var(--glow);
+   transition: opacity 1s ease;
+}
+
+.holo-fallback::before,
+.holo-fallback::after {
+   content: "";
+   position: absolute;
+   border-radius: 50%;
+   border: 1px dashed var(--accent);
+}
+
+.holo-fallback::before {
+   inset: 14%;
+   animation: holo-turn 18s linear infinite;
+}
+
+.holo-fallback::after {
+   inset: -12%;
+   border-style: solid;
+   border-color: transparent var(--accent);
+   animation: holo-turn 9s linear infinite reverse;
+}
+
+@keyframes holo-turn {
+   to { transform: rotate(360deg); }
+}
+
+.holo-stage.is-live .holo-fallback { opacity: 0; }
+
+/* --- Hero copy, console style --- */
+
+.wing-dev .subhead {
+   font-family: var(--mono);
+   font-size: clamp(12px, 1.5vw, 18px);
+   letter-spacing: 6px;
+   color: var(--accent);
+}
+
+.wing-dev .subhead::before {
+   content: "> ";
+   content: "> " / "";
+   color: var(--accent-2);
+}
+
+.wing-dev.night-mode .mainhead {
+   text-shadow:
+      0 0 32px var(--hero-shadow),
+      1.5px 0 0 rgba(255, 60, 120, 0.28),
+      -1.5px 0 0 rgba(124, 245, 255, 0.4);
+}
+
+.wing-dev .hero-tagline {
+   font-family: var(--mono);
+   font-size: 12px;
+   letter-spacing: 2px;
+}
+
+/* Short screens: the hologram needs the room more than the hint. */
+@media (max-height: 720px) {
+   .wing-dev .scroll-hint { display: none; }
+   .wing-dev .hero { padding-bottom: 48px; }
+}
+
+
+/* ============================================================
+   NAVIGATION + PROGRESS
+   ============================================================ */
+
+.wing-dev .nav.is-solid {
+   background-color: color-mix(in srgb, var(--bg) 84%, transparent);
+   -webkit-backdrop-filter: blur(14px) saturate(1.4);
+   backdrop-filter: blur(14px) saturate(1.4);
+   box-shadow: 0 1px 0 var(--border), 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.wing-dev .scroll-progress {
+   height: 2px;
+   background: linear-gradient(90deg, var(--accent), var(--accent-2));
+   box-shadow: 0 0 10px var(--glow);
+}
+
+@media (max-width: 900px) {
+   .wing-dev .nav-menu { background: var(--bg); }
+}
+
+
+/* ============================================================
+   SECTIONS - a faint grid, mono eyebrows, glowing rules
+   ============================================================ */
+
+.wing-dev .section::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   z-index: -1;
+   background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+   background-size: 46px 46px;
+   background-position: center top;
+   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 75%);
+   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 75%);
+   pointer-events: none;
+}
+
+.wing-dev .section-eyebrow {
+   font-family: var(--mono);
+   font-style: normal;
+   font-size: 12px;
+   letter-spacing: 2px;
+   color: var(--accent);
+}
+
+.wing-dev .section-eyebrow::before {
+   content: "// ";
+   content: "// " / "";
+   opacity: 0.6;
+}
+
+.wing-dev .section-title::after {
+   width: 64px;
+   height: 2px;
+   background: linear-gradient(90deg, var(--accent), var(--accent-2));
+   box-shadow: 0 0 12px var(--glow);
+   opacity: 1;
+}
+
+.wing-dev .label,
+.wing-dev .meta,
+.wing-dev .gpa,
+.wing-dev .language-row figcaption {
+   font-family: var(--mono);
+   letter-spacing: 2px;
+}
+
+.wing-dev .tags li {
+   font-family: var(--mono);
+   font-size: 11px;
+   letter-spacing: 0.3px;
+   border-radius: 3px;
+   transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.wing-dev .tags li:hover {
+   border-color: var(--accent);
+   color: var(--fg);
+}
+
+/* --- Skill cards as HUD panels: bracketed corners --- */
+
+.wing-dev .skill-group {
+   border-radius: 4px;
+   background:
+      linear-gradient(var(--accent), var(--accent)) top left / 14px 1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top left / 1px 14px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 14px 1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 1px 14px no-repeat,
+      var(--card);
+}
+
+.wing-dev .skill-group:hover {
+   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+   box-shadow: var(--shadow), 0 0 24px color-mix(in srgb, var(--glow) 40%, transparent);
+}
+
+.wing-dev .skill-group-name {
+   font-family: var(--mono);
+   font-weight: 500;
+   letter-spacing: 1.5px;
+   color: var(--accent);
+}
+
+.wing-dev .education-card { border-left-color: var(--accent-2); }
+
+.wing-dev .about-portrait img { border-radius: 6px; }
+
+
+/* ============================================================
+   EXPERIENCE - a lit rail with a node per role
+   ============================================================ */
+
+.wing-dev .timeline { position: relative; }
+
+.wing-dev .timeline::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   left: 202px;
+   width: 1px;
+   background: linear-gradient(to bottom, transparent, var(--accent) 5%, var(--accent) 92%, transparent);
+   opacity: 0.55;
+   box-shadow: 0 0 8px var(--glow);
+}
+
+.wing-dev .timeline-item {
+   position: relative;
+   gap: 64px;
+   border-top: none;
+}
+
+.wing-dev .timeline-item:last-child { border-bottom: none; }
+
+.wing-dev .timeline-item::before {
+   content: "";
+   position: absolute;
+   left: 196px;
+   top: 41px;
+   width: 13px;
+   height: 13px;
+   box-sizing: border-box;
+   border-radius: 50%;
+   border: 2px solid var(--accent);
+   background: var(--bg-alt);
+   box-shadow: 0 0 0 4px var(--bg-alt), 0 0 14px var(--glow);
+}
+
+/* The current role pulses. */
+.wing-dev .timeline-item:first-child::before {
+   background: var(--accent);
+   animation: node-pulse 2.4s ease-out infinite;
+}
+
+@keyframes node-pulse {
+   0%   { box-shadow: 0 0 0 4px var(--bg-alt), 0 0 0 4px color-mix(in srgb, var(--accent) 50%, transparent); }
+   100% { box-shadow: 0 0 0 4px var(--bg-alt), 0 0 0 16px transparent; }
+}
+
+.wing-dev .timeline-when {
+   font-family: var(--mono);
+   font-size: 12px;
+   letter-spacing: 0.5px;
+   color: var(--muted);
+   text-align: right;
+}
+
+.wing-dev .timeline-type,
+.wing-dev .timeline-place {
+   font-family: var(--mono);
+   letter-spacing: 0.5px;
+}
+
+.wing-dev .timeline-points {
+   list-style: none;
+   padding-left: 0;
+}
+
+.wing-dev .timeline-points li {
+   position: relative;
+   padding-left: 22px;
+}
+
+.wing-dev .timeline-points li::before {
+   content: "▹";
+   content: "▹" / "";
+   position: absolute;
+   left: 2px;
+   top: 0;
+   color: var(--accent);
+}
+
+@media (max-width: 900px) {
+   .wing-dev .timeline::before { left: 6px; }
+
+   .wing-dev .timeline-item {
+      gap: 10px;
+      padding-left: 34px;
+   }
+
+   .wing-dev .timeline-item::before {
+      left: 0;
+      top: 36px;
+   }
+
+   .wing-dev .timeline-when { text-align: left; }
+}
+
+
+/* ============================================================
+   BUTTONS, PROJECTS, SLIDES, CONTACT
+   ============================================================ */
+
+.wing-dev .btn,
+.wing-dev .contact-link {
+   border-radius: 4px;
+   font-family: var(--mono);
+   font-weight: 500;
+   letter-spacing: 1px;
+}
+
+.wing-dev .btn:hover,
+.wing-dev .contact-link:hover {
+   background-color: var(--accent);
+   border-color: var(--accent);
+   color: var(--bg);
+   box-shadow: 0 0 22px color-mix(in srgb, var(--glow) 70%, transparent);
+}
+
+.wing-dev .btn-primary,
+.wing-dev .contact-link-primary {
+   background-color: var(--accent);
+   border-color: var(--accent);
+   color: var(--bg);
+}
+
+.wing-dev .btn-primary:hover,
+.wing-dev .contact-link-primary:hover {
+   opacity: 1;
+   background-color: var(--accent);
+   color: var(--bg);
+}
+
+.wing-dev .btn-muted:hover {
+   background: transparent;
+   border-color: var(--border);
+   color: var(--fg);
+   box-shadow: none;
+}
+
+.wing-dev .tooltip {
+   border-radius: 4px;
+   font-family: var(--mono);
+}
+
+.wing-dev .project-index {
+   font-family: var(--mono);
+   font-weight: 500;
+   letter-spacing: 2px;
+}
+
+.wing-dev .project-index::before { content: "["; content: "[" / ""; opacity: 0.55; }
+.wing-dev .project-index::after  { content: "]"; content: "]" / ""; opacity: 0.55; }
+
+.wing-dev.night-mode .project-media .screen-frame {
+   filter: drop-shadow(0 0 28px rgba(124, 245, 255, 0.10));
+}
+
+.wing-dev .slide-nav { border-radius: 4px; }
+
+.wing-dev .slide-nav:hover,
+.wing-dev .to-top:hover {
+   background: var(--accent);
+   border-color: var(--accent);
+   color: var(--bg);
+}
+
+.wing-dev .dot { border-radius: 2px; }
+
+.wing-dev .dot.active { box-shadow: 0 0 10px var(--glow); }
+
+.wing-dev .to-top { border-radius: 6px; }
+
+.wing-dev footer,
+.wing-dev .footer-links a {
+   font-family: var(--mono);
+   letter-spacing: 0.5px;
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+   .terminal-line .caret,
+   .dev-floor,
+   .holo-fallback::before,
+   .holo-fallback::after,
+   .wing-dev .timeline-item:first-child::before {
+      animation: none !important;
+   }
+}
+
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+
+@media print {
+   .wing-dev .section::before,
+   .wing-dev .timeline::before,
+   .wing-dev .timeline-item::before { display: none !important; }
+}
+
+@media (max-width: 480px) {
+   .wing-dev .hero-tagline {
+      font-size: 10.5px;
+      letter-spacing: 1px;
+   }
+}

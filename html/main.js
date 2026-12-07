@@ -37,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const greetingDiv = document.getElementById('greetingText');
     const loadingScreen = document.getElementById('loadingScreen');
     let greetingIndex = 0;
-    let timer = null;
 
     function unlockPage() {
         document.body.style.overflow = 'auto';
@@ -71,26 +70,54 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    function paint(entry) {
-        greetingDiv.textContent = entry.text;
+    // Typed like a terminal: each greeting is keyed in, held, then
+    // backspaced before the next. Reduced motion shows each one whole.
+    const instant = prefersReducedMotion;
+
+    function type(entry, done) {
         greetingDiv.setAttribute('lang', entry.lang);
-        greetingDiv.style.opacity = '1';
+        if (instant) {
+            greetingDiv.textContent = entry.text;
+            setTimeout(done, 800);
+            return;
+        }
+        let i = 0;
+        (function step() {
+            i += 1;
+            greetingDiv.textContent = entry.text.slice(0, i);
+            setTimeout(i < entry.text.length ? step : done, i < entry.text.length ? 72 : 520);
+        })();
     }
 
-    function showNextGreeting() {
-        greetingDiv.style.opacity = '0';
-        setTimeout(function () {
+    function erase(done) {
+        if (instant) {
+            greetingDiv.textContent = '';
+            done();
+            return;
+        }
+        (function step() {
+            const text = greetingDiv.textContent;
+            if (!text.length) { done(); return; }
+            greetingDiv.textContent = text.slice(0, -1);
+            setTimeout(step, 26);
+        })();
+    }
+
+    function next() {
+        const entry = greetings[greetingIndex];
+        greetingIndex += 1;
+        type(entry, function () {
             if (greetingIndex >= greetings.length) {
-                clearInterval(timer);
                 unlockPage();
             } else {
-                paint(greetings[greetingIndex++]);
+                erase(next);
             }
-        }, 250);
+        });
     }
 
-    paint(greetings[greetingIndex++]);
-    timer = setInterval(showNextGreeting, 900);
+    greetingDiv.textContent = '';
+    greetingDiv.style.opacity = '1';
+    next();
 });
 
 
@@ -284,18 +311,45 @@ function applyMode(isNight) {
         icon.alt = '';
     }
 
+    // The browser chrome follows the page's own background colour.
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) {
-        themeColor.setAttribute('content', isNight ? '#0c0e15' : '#123a72');
+        const bg = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+        themeColor.setAttribute('content', bg || (isNight ? '#0c0e15' : '#ffffff'));
     }
 
     try {
         localStorage.setItem('theme', isNight ? 'night' : 'day');
     } catch (e) { /* storage unavailable */ }
+
+    // Canvas art (code rain, hologram) redraws in the new palette.
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { night: isNight } }));
 }
 
+/* Day and night melt into each other slowly instead of snapping: the
+   browser photographs the page, applies the new theme underneath, and
+   cross-fades the two (style.css sets the pace). Browsers without view
+   transitions, and visitors who prefer less motion, switch at once.   */
 function switchMode(checkbox) {
-    applyMode(checkbox.checked);
+    const isNight = checkbox.checked;
+    const root = document.documentElement;
+
+    if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
+        applyMode(isNight);
+        return;
+    }
+
+    root.classList.add('theme-shift');
+    let shift;
+    try {
+        shift = document.startViewTransition(function () { applyMode(isNight); });
+    } catch (e) {
+        root.classList.remove('theme-shift');
+        applyMode(isNight);
+        return;
+    }
+    shift.ready.catch(function () { /* skipped: the theme still applied */ });
+    shift.finished.finally(function () { root.classList.remove('theme-shift'); });
 }
 
 

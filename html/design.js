@@ -1,4 +1,41 @@
 /* ============================================================
+   Design page - The Starry Night for the night theme
+   The painting is only fetched when it can be needed: straight away
+   if the page opens at night, otherwise once the page is idle (so a
+   switch to night is already loaded), or at the latest on the switch.
+   ============================================================ */
+
+(function () {
+    const starry = document.querySelector('.art-starry');
+    if (!starry || !starry.dataset.src) return;
+
+    function load() {
+        if (starry.getAttribute('src')) return;
+        starry.addEventListener('load', function () {
+            starry.classList.add('is-loaded');
+        }, { once: true });
+        starry.src = starry.dataset.src;
+    }
+
+    if (document.body.classList.contains('night-mode')) {
+        load();
+    } else {
+        window.addEventListener('load', function () {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(load, { timeout: 4000 });
+            } else {
+                setTimeout(load, 2500);
+            }
+        }, { once: true });
+    }
+
+    document.addEventListener('themechange', function (event) {
+        if (event.detail && event.detail.night) load();
+    });
+})();
+
+
+/* ============================================================
    Design page - full-size image viewer
    Every .shot button opens the lightbox. Arrows move within the
    same data-group (one project), Esc or a backdrop click closes.

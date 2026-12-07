@@ -16,6 +16,15 @@
    --rule: rgba(20, 22, 29, 0.10);
    --accent: #1d5fd8;
    --shadow: 0 18px 50px rgba(20, 22, 29, 0.10);
+
+   /* Colours for whatever sits over the hero art (nav, title, toggles).
+      Each page's own stylesheet (dev.css, design.css) sets them per mode. */
+   --hero-fg: #ffffff;
+   --hero-muted: rgba(255, 255, 255, 0.78);
+   --hero-shadow: rgba(0, 0, 0, 0.35);
+   --hero-reflect: rgba(255, 255, 255, 0.38);
+   --hero-ui: rgba(255, 255, 255, 0.18);
+   --hero-ui-border: rgba(255, 255, 255, 0.45);
 }
 
 body.night-mode {
@@ -143,9 +152,29 @@ html.intro-seen body { overflow: auto; }
 
 .nav { view-transition-name: site-nav; }
 
+/* Day <-> night: the whole page cross-fades slowly (main.js switchMode
+   starts it). The switch is kept out of the fade so its knob still
+   slides across at its own speed. */
+html.theme-shift::view-transition-group(*),
+html.theme-shift::view-transition-old(*),
+html.theme-shift::view-transition-new(*) {
+   animation-duration: 2.4s;
+   animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+html.theme-shift .switch { view-transition-name: theme-switch; }
+
+html.theme-shift::view-transition-old(theme-switch) {
+   animation: none;
+   opacity: 0;
+}
+
+html.theme-shift::view-transition-new(theme-switch) { animation: none; }
+
 
 /* ============================================================
-   HERO - the sky is drawn entirely in CSS, no image files
+   HERO - shared frame; each page draws its own backdrop
+   (dev.css: code rain + hologram, design.css: the fresco)
    ============================================================ */
 
 .hero {
@@ -157,210 +186,8 @@ html.intro-seen body { overflow: auto; }
    align-items: center;
    justify-content: center;
    overflow: hidden;
-   color: #ffffff;
+   color: var(--hero-fg);
    text-align: center;
-}
-
-.sky {
-   position: absolute;
-   inset: 0;
-   z-index: 0;
-}
-
-.sky-layer {
-   position: absolute;
-   inset: 0;
-   transition: opacity 1.4s ease;
-}
-
-.sky-day {
-   background: linear-gradient(180deg, #123a72 0%, #2266ad 34%, #4e93cc 60%, #8fc4e4 82%, #cfe6f2 100%);
-   opacity: 1;
-}
-
-.sky-night {
-   background: linear-gradient(180deg, #03050c 0%, #080c1c 38%, #101634 66%, #1c2247 86%, #2b3160 100%);
-   opacity: 0;
-}
-
-body.night-mode .sky-day { opacity: 0; }
-body.night-mode .sky-night { opacity: 1; }
-
-/* --- Sun --- */
-
-.sun {
-   position: absolute;
-   top: 15%;
-   right: 17%;
-   width: 110px;
-   height: 110px;
-   border-radius: 50%;
-   background: radial-gradient(circle at 50% 50%, #fffdf2 0%, #ffeeb8 42%, rgba(255, 221, 140, 0) 72%);
-   box-shadow: 0 0 110px 55px rgba(255, 228, 158, 0.40);
-   animation: sun-pulse 9s ease-in-out infinite;
-   transition: opacity 1.4s ease, transform 1.4s ease;
-}
-
-body.night-mode .sun {
-   opacity: 0;
-   transform: translateY(60px) scale(0.7);
-}
-
-@keyframes sun-pulse {
-   0%, 100% { box-shadow: 0 0 110px 55px rgba(255, 228, 158, 0.40); }
-   50%      { box-shadow: 0 0 140px 70px rgba(255, 228, 158, 0.55); }
-}
-
-/* --- Moon --- */
-
-.moon {
-   position: absolute;
-   top: 14%;
-   right: 18%;
-   width: 92px;
-   height: 92px;
-   border-radius: 50%;
-   background: radial-gradient(circle at 36% 32%, #ffffff 0%, #e9edf8 48%, #b7c1d9 100%);
-   box-shadow: 0 0 70px 24px rgba(190, 210, 255, 0.28);
-   opacity: 0;
-   transform: translateY(60px) scale(0.7);
-   transition: opacity 1.4s ease, transform 1.4s ease;
-}
-
-body.night-mode .moon {
-   opacity: 1;
-   transform: none;
-}
-
-/* Craters */
-.moon::before,
-.moon::after {
-   content: "";
-   position: absolute;
-   border-radius: 50%;
-   background: rgba(150, 162, 190, 0.32);
-}
-
-.moon::before {
-   width: 20px; height: 20px;
-   top: 24%; left: 52%;
-}
-
-.moon::after {
-   width: 12px; height: 12px;
-   top: 58%; left: 28%;
-   box-shadow: 16px 8px 0 -2px rgba(150, 162, 190, 0.26);
-}
-
-/* --- Stars ---
-   Theme visibility uses filter: opacity() so the opacity property
-   itself stays free for the twinkle animation. */
-
-.stars {
-   position: absolute;
-   inset: 0;
-   filter: opacity(0);
-   transition: filter 1.6s ease;
-}
-
-body.night-mode .stars { filter: opacity(1); }
-
-.stars-a {
-   background-image:
-      radial-gradient(1.7px 1.7px at 30px 40px, #ffffff, transparent),
-      radial-gradient(1.4px 1.4px at 160px 90px, #ffffff, transparent),
-      radial-gradient(1.9px 1.9px at 250px 200px, #dfe9ff, transparent),
-      radial-gradient(1.2px 1.2px at 80px 260px, #ffffff, transparent),
-      radial-gradient(1.5px 1.5px at 330px 320px, #ffffff, transparent),
-      radial-gradient(1.3px 1.3px at 200px 30px, #cfe0ff, transparent);
-   background-size: 400px 400px;
-   background-repeat: repeat;
-   animation: drift-a 200s linear infinite, twinkle-a 5s ease-in-out infinite alternate;
-}
-
-.stars-b {
-   background-image:
-      radial-gradient(1.1px 1.1px at 60px 120px, #ffffff, transparent),
-      radial-gradient(1.3px 1.3px at 210px 60px, #e6efff, transparent),
-      radial-gradient(1.0px 1.0px at 120px 230px, #ffffff, transparent),
-      radial-gradient(1.4px 1.4px at 280px 170px, #ffffff, transparent),
-      radial-gradient(1.0px 1.0px at 20px 200px, #d9e6ff, transparent);
-   background-size: 300px 300px;
-   background-repeat: repeat;
-   animation: drift-b 140s linear infinite, twinkle-b 3.6s ease-in-out infinite alternate;
-}
-
-.stars-c {
-   background-image:
-      radial-gradient(2.4px 2.4px at 90px 70px, #ffffff, transparent),
-      radial-gradient(2.1px 2.1px at 420px 260px, #eaf1ff, transparent),
-      radial-gradient(2.6px 2.6px at 300px 430px, #ffffff, transparent);
-   background-size: 560px 560px;
-   background-repeat: repeat;
-   animation: drift-c 280s linear infinite, twinkle-c 7s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a { from { background-position: 0 0; } to { background-position: 400px -400px; } }
-@keyframes drift-b { from { background-position: 0 0; } to { background-position: -300px 300px; } }
-@keyframes drift-c { from { background-position: 0 0; } to { background-position: 560px 560px; } }
-
-@keyframes twinkle-a { from { opacity: 0.45; } to { opacity: 1; } }
-@keyframes twinkle-b { from { opacity: 1; }    to { opacity: 0.35; } }
-@keyframes twinkle-c { from { opacity: 0.6; }  to { opacity: 1; } }
-
-/* --- Clouds --- */
-
-.clouds {
-   position: absolute;
-   left: 0;
-   right: 0;
-   background-repeat: repeat-x;
-   transition: opacity 1.4s ease;
-}
-
-body.night-mode .clouds { opacity: 0.10; }
-
-.clouds-1 {
-   top: 20%;
-   height: 200px;
-   opacity: 0.62;
-   background-image:
-      radial-gradient(ellipse 130px 46px at 18% 58%, rgba(255,255,255,0.95), transparent 72%),
-      radial-gradient(ellipse 96px 40px at 27% 44%, rgba(255,255,255,0.90), transparent 72%),
-      radial-gradient(ellipse 150px 50px at 38% 60%, rgba(255,255,255,0.85), transparent 72%);
-   background-size: 780px 200px;
-   animation: cloud-1 110s linear infinite;
-}
-
-.clouds-2 {
-   top: 44%;
-   height: 170px;
-   opacity: 0.40;
-   background-image:
-      radial-gradient(ellipse 160px 40px at 62% 55%, rgba(255,255,255,0.85), transparent 72%),
-      radial-gradient(ellipse 110px 34px at 74% 42%, rgba(255,255,255,0.80), transparent 72%);
-   background-size: 940px 170px;
-   animation: cloud-2 165s linear infinite;
-}
-
-@keyframes cloud-1 { from { background-position-x: 0; }     to { background-position-x: 780px; } }
-@keyframes cloud-2 { from { background-position-x: 940px; } to { background-position-x: 0; } }
-
-/* --- Horizon wash --- */
-
-.horizon {
-   position: absolute;
-   left: 0;
-   right: 0;
-   bottom: 0;
-   height: 42%;
-   background: linear-gradient(to top, rgba(255, 255, 255, 0.30), transparent);
-   transition: background 1.4s ease;
-   pointer-events: none;
-}
-
-body.night-mode .horizon {
-   background: linear-gradient(to top, rgba(90, 118, 220, 0.22), transparent);
 }
 
 /* --- Hero copy --- */
@@ -378,7 +205,7 @@ body.night-mode .horizon {
    font-size: clamp(13px, 1.7vw, 22px);
    font-weight: 500;
    letter-spacing: 8px;
-   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.35);
+   text-shadow: 0 2px 22px var(--hero-shadow);
 }
 
 .mainhead {
@@ -388,19 +215,20 @@ body.night-mode .horizon {
    font-weight: 700;
    letter-spacing: 12px;
    line-height: 1.15;
-   text-shadow: 0 4px 34px rgba(0, 0, 0, 0.35);
+   text-shadow: 0 4px 34px var(--hero-shadow);
 }
 
-/* Mirrored echo under the name. */
+/* Mirrored echo under the name: a flipped copy whose top edge meets
+   the baseline, fading out as it falls away from the letters. */
 .mainhead::before {
    content: attr(data-reflect);
    position: absolute;
    left: 0;
    right: 0;
-   top: 96%;
-   transform: rotateX(180deg);
-   transform-origin: top;
-   background: linear-gradient(to bottom, rgba(255, 255, 255, 0.38), transparent 68%);
+   top: 56%;
+   transform: scaleY(-1);
+   transform-origin: center;
+   background: linear-gradient(to top, var(--hero-reflect), transparent 50%);
    -webkit-background-clip: text;
    background-clip: text;
    color: transparent;
@@ -413,7 +241,7 @@ body.night-mode .horizon {
    font-family: 'Montserrat', sans-serif;
    font-size: 12px;
    letter-spacing: 3.5px;
-   color: rgba(255, 255, 255, 0.78);
+   color: var(--hero-muted);
 }
 
 /* --- Scroll hint --- */
@@ -431,7 +259,7 @@ body.night-mode .horizon {
    display: block;
    width: 24px;
    height: 38px;
-   border: 2px solid rgba(255, 255, 255, 0.75);
+   border: 2px solid var(--hero-muted);
    border-radius: 14px;
    position: relative;
 }
@@ -445,7 +273,7 @@ body.night-mode .horizon {
    height: 7px;
    margin-left: -1.5px;
    border-radius: 2px;
-   background: #ffffff;
+   background: var(--hero-fg);
    animation: wheel 1.8s ease-in-out infinite;
 }
 
@@ -480,7 +308,7 @@ body.night-mode .horizon {
    width: 26px;
    height: 26px;
    object-fit: contain;
-   filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.35));
+   filter: drop-shadow(0 0 6px var(--hero-shadow));
 }
 
 .switch {
@@ -501,8 +329,8 @@ body.night-mode .horizon {
    inset: 0;
    cursor: pointer;
    border-radius: 999px;
-   background-color: rgba(255, 255, 255, 0.28);
-   border: 1px solid rgba(255, 255, 255, 0.45);
+   background-color: var(--hero-ui);
+   border: 1px solid var(--hero-ui-border);
    backdrop-filter: blur(6px);
    transition: background-color 0.4s ease, border-color 0.4s ease;
 }
@@ -515,7 +343,7 @@ body.night-mode .horizon {
    left: 3px;
    top: 3px;
    border-radius: 50%;
-   background-color: #ffffff;
+   background-color: var(--hero-fg);
    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -523,10 +351,6 @@ body.night-mode .horizon {
    transform: translateX(28px);
 }
 
-body.night-mode .slider {
-   background-color: rgba(255, 255, 255, 0.14);
-   border-color: rgba(255, 255, 255, 0.28);
-}
 
 
 /* ============================================================
@@ -1258,12 +1082,11 @@ footer a {
       transition: none;
    }
 
-   .stars,
-   .clouds,
-   .sun,
    .marquee-track,
    .scroll-mouse::after,
-   .slide.is-active {
+   .slide.is-active,
+   .sound-toggle .wave,
+   .sound-toggle::after {
       animation: none !important;
    }
 
@@ -1362,8 +1185,8 @@ body.night-mode .marquee-track img.icon-mono { filter: invert(1); }
    font-size: 13px;
    font-weight: 700;
    letter-spacing: 3.5px;
-   color: #ffffff;
-   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+   color: var(--hero-fg);
+   text-shadow: 0 2px 14px var(--hero-shadow);
    transition: color 0.4s ease;
 }
 
@@ -1385,8 +1208,8 @@ body.night-mode .marquee-track img.icon-mono { filter: invert(1); }
    font-weight: 600;
    letter-spacing: 2px;
    text-transform: uppercase;
-   color: rgba(255, 255, 255, 0.82);
-   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+   color: var(--hero-muted);
+   text-shadow: 0 2px 14px var(--hero-shadow);
    transition: color 0.25s ease;
 }
 
@@ -1402,10 +1225,10 @@ body.night-mode .marquee-track img.icon-mono { filter: invert(1); }
    transition: transform 0.3s ease;
 }
 
-.nav-menu a:hover { color: #ffffff; }
+.nav-menu a:hover { color: var(--hero-fg); }
 .nav-menu a:hover::after,
 .nav-menu a.is-current::after { transform: scaleX(1); }
-.nav-menu a.is-current { color: #ffffff; }
+.nav-menu a.is-current { color: var(--hero-fg); }
 
 /* Solid state, once the hero is behind us. */
 .nav.is-solid {
@@ -1435,6 +1258,69 @@ body.night-mode .marquee-track img.icon-mono { filter: invert(1); }
 .nav.is-solid .slider::before { background-color: var(--fg); }
 
 .nav.is-solid .icon-day-night { filter: none; }
+
+/* --- Sound toggle (sound.js): off until the visitor turns it on --- */
+
+.sound-toggle {
+   position: relative;
+   display: grid;
+   place-items: center;
+   width: 32px;
+   height: 32px;
+   padding: 0;
+   border-radius: 50%;
+   border: 1px solid var(--hero-ui-border);
+   background: var(--hero-ui);
+   color: var(--hero-fg);
+   cursor: pointer;
+   backdrop-filter: blur(6px);
+   transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+.sound-toggle svg {
+   width: 17px;
+   height: 17px;
+   fill: none;
+   stroke: currentColor;
+   stroke-width: 1.8;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+}
+
+.sound-toggle .spk { fill: currentColor; stroke: none; }
+.sound-toggle .wave { opacity: 0; transition: opacity 0.3s ease; }
+.sound-toggle .mute { opacity: 0.9; transition: opacity 0.3s ease; }
+.sound-toggle.is-on .wave { opacity: 1; }
+.sound-toggle.is-on .mute { opacity: 0; }
+
+.sound-toggle.is-on:not(.is-waiting) .w1 { animation: sound-wave 1.3s ease-in-out infinite; }
+.sound-toggle.is-on:not(.is-waiting) .w2 { animation: sound-wave 1.3s ease-in-out 0.25s infinite; }
+
+/* Sound is on but the browser wants a click first: a soft pulse asks. */
+.sound-toggle.is-waiting::after {
+   content: "";
+   position: absolute;
+   inset: -4px;
+   border-radius: 50%;
+   border: 1px solid currentColor;
+   animation: sound-ask 1.6s ease-out infinite;
+}
+
+@keyframes sound-wave {
+   0%, 100% { opacity: 1; }
+   50%      { opacity: 0.25; }
+}
+
+@keyframes sound-ask {
+   from { transform: scale(0.85); opacity: 0.8; }
+   to   { transform: scale(1.35); opacity: 0; }
+}
+
+.nav.is-solid .sound-toggle {
+   border-color: var(--border);
+   background: var(--card);
+   color: var(--fg);
+}
 
 /* The toggle now lives inside the bar rather than floating. */
 .switch-container {
@@ -1469,7 +1355,7 @@ body.night-mode .marquee-track img.icon-mono { filter: invert(1); }
    display: block;
    width: 22px;
    height: 2px;
-   background: #ffffff;
+   background: var(--hero-fg);
    transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.4s ease;
 }
 

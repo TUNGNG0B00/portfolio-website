@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Tung Ngo - Software Developer in Halifax, NS. Applied Computer Science at Dalhousie with co-op experience in C#/.NET, Azure, React and Django at Magnet Forensics, ImmediaC and the Ocean Tracking Network.">
     <meta name="author" content="Tung Ngo">
-    <meta name="theme-color" content="#0b1026">
+    <meta name="theme-color" content="#eef3f6">
 
     <!-- Link preview -->
     <meta property="og:title" content="Tung Ngo - Software Developer">
@@ -20,8 +20,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://tungng0b00.github.io/portfolio-website/html/og-image.jpg">
 
-    <!-- External stylesheet -->
+    <!-- Fonts: the dev wing's monospace -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <!-- External stylesheets: the shared base, then this page's skin -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dev.css">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="canonical" href="https://tungng0b00.github.io/portfolio-website/">
@@ -66,7 +71,13 @@
     </script>
 </head>
 
-<body>
+<body class="wing-dev" data-sound="synth">
+    <!-- Apply a saved night theme before first paint, so the page never flashes the day palette. -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'night') document.body.classList.add('night-mode');
+        } catch (e) { /* storage unavailable */ }
+    </script>
 
     <a class="skip-link" href="#about">Skip to content</a>
 
@@ -97,6 +108,14 @@
         </ul>
 
         <div class="switch-container">
+            <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+                    <path class="wave w1" d="M15 9.2a4 4 0 0 1 0 5.6"/>
+                    <path class="wave w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/>
+                    <path class="mute" d="M15.5 9.5l5 5m0-5l-5 5"/>
+                </svg>
+            </button>
             <img class="icon-day-night" src="dayicon.png" alt="">
             <label class="switch">
                 <input type="checkbox" onchange="switchMode(this)" aria-label="Toggle day and night mode">
@@ -107,29 +126,27 @@
 
     <!-- Loading screen -->
     <div id="loadingScreen" class="loading-screen">
-        <div id="greetingText" class="greeting-text">Loading...</div>
+        <div class="terminal-line">
+            <span class="prompt" aria-hidden="true">&gt;</span>
+            <span id="greetingText" class="greeting-text">Loading...</span>
+            <span class="caret" aria-hidden="true"></span>
+        </div>
     </div>
 
     <!-- ============================================================
-         HERO - the sky behind it is drawn entirely in CSS
+         HERO - falling code (coderain.js) under a three.js hologram
+         (hologram.js). Both are decoration only.
          ============================================================ -->
     <header class="hero" id="top">
 
-        <div class="sky" aria-hidden="true">
-            <div class="sky-layer sky-day"></div>
-            <div class="sky-layer sky-night"></div>
+        <div class="dev-backdrop" aria-hidden="true">
+            <canvas class="code-rain" id="codeRain"></canvas>
+            <div class="dev-floor"></div>
+            <div class="dev-vignette"></div>
+        </div>
 
-            <div class="sun"></div>
-            <div class="moon"></div>
-
-            <div class="stars stars-a"></div>
-            <div class="stars stars-b"></div>
-            <div class="stars stars-c"></div>
-
-            <div class="clouds clouds-1"></div>
-            <div class="clouds clouds-2"></div>
-
-            <div class="horizon"></div>
+        <div class="holo-stage" id="holoStage" aria-hidden="true">
+            <div class="holo-fallback"></div>
         </div>
 
         <div class="hero-content">
@@ -710,6 +727,9 @@
     </button>
 
     <script src="main.js"></script>
+    <script src="sound.js"></script>
+    <script src="coderain.js"></script>
+    <script type="module" src="hologram.js"></script>
 
 </body>
 </html>
